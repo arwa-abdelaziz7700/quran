@@ -1,0 +1,1334 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>بصائر من القرآن | قرآن وأذكار وأدعية</title>
+<meta name="description" content="قرآن كريم بالرسم العثماني مع الاستماع والحفظ والتسميع، وأذكار وأدعية، وعداد سبحة، واتجاه القبلة، ودروس تجويد، ومواقيت الصلاة في مصر وكل دول العالم." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+<style>
+:root{
+  color-scheme:light;
+  --bg:#f7f1e3; --surface:#fffdf6; --surface2:#efe6d0; --text:#14273d; --dim:#5b6b7f;
+  --border:#e0d3b4; --navy:#0b1d33; --navy2:#122c4a; --gold:#b8912a; --gold2:#c9a227;
+  --gold-soft:#f0e2b6; --green:#1e7a5a; --on-navy:#f7f1e3; --shadow:0 6px 24px rgba(11,29,51,.10);
+}
+@media (prefers-color-scheme:dark){
+  :root{ color-scheme:dark; --bg:#081627; --surface:#0e2238; --surface2:#14304e; --text:#f2ead6;
+    --dim:#a8b6c6; --border:#23405f; --navy:#0e2238; --navy2:#14304e; --gold:#d9b64a; --gold2:#d9b64a;
+    --gold-soft:#3a3520; --green:#3cb58c; --shadow:0 6px 24px rgba(0,0,0,.35); }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:"Tajawal",system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;
+  padding-bottom:calc(84px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));}
+button{font-family:inherit;cursor:pointer;min-height:40px}
+input,select{font-family:inherit;min-height:44px}
+.quran{font-family:"Amiri","Traditional Arabic",serif}
+.wrap{max-width:880px;margin:0 auto;padding:0 16px}
+header.brand{background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 100%);color:var(--on-navy);
+  padding:18px 0 16px;border-bottom:3px solid var(--gold2)}
+.brand-row{display:flex;align-items:center;gap:14px}
+.brand img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid var(--gold2);flex:none;background:#0b1d33}
+.brand h1{font-family:"Amiri",serif;font-size:clamp(24px,6vw,34px);margin:0;line-height:1.25;color:#f3e5bb}
+.brand p{margin:2px 0 0;color:#cdbd8d;font-size:15px}
+.hijri{margin-inline-start:auto;text-align:center;background:rgba(201,162,39,.14);
+  border:1px solid rgba(201,162,39,.45);border-radius:14px;padding:8px 12px;flex:none}
+.hijri b{display:block;font-size:18px;color:#f3e5bb}
+.hijri span{font-size:12px;color:#cdbd8d}
+main{padding-top:18px}
+.view{display:none}
+.view.active{display:block}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:18px;
+  padding:18px;box-shadow:var(--shadow);margin-bottom:16px}
+.card h2,.card h3{margin:0 0 6px;font-family:"Amiri",serif}
+.sec-title{font-family:"Amiri",serif;font-size:26px;margin:6px 0 12px;color:var(--text)}
+.sec-title .gold{color:var(--gold)}
+.dim{color:var(--dim)} .small{font-size:13px}
+.next-prayer{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.next-prayer .big{font-family:"Amiri",serif;font-size:34px;line-height:1.1}
+.next-prayer .count{font-size:20px;font-weight:800;color:var(--gold)}
+.prayer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+@media(min-width:640px){.prayer-grid{grid-template-columns:repeat(6,1fr)}}
+.prayer{background:var(--surface2);border:1px solid var(--border);border-radius:14px;
+  padding:10px 6px;text-align:center}
+.prayer b{display:block;font-size:15px}
+.prayer span{font-size:17px;font-weight:700;direction:ltr;display:inline-block}
+.prayer.now{outline:2px solid var(--gold2);background:var(--gold-soft)}
+.place-pickers{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:10px 0}
+.place-pickers.methods{grid-template-columns:1.7fr 1fr}
+.place-pickers label{display:flex;flex-direction:column;gap:5px;font-size:13px;color:var(--dim);font-weight:700;min-width:0}
+.place-pickers select{width:100%;min-width:0}
+.city-search{display:flex;gap:8px;margin:10px 0}
+.city-search input{flex:1;min-width:0}
+#cityResults{display:grid;gap:8px;margin-bottom:10px}
+#cityResults:empty{margin-bottom:0}
+.city-result{text-align:start;background:var(--surface2);color:var(--text);border:1px solid var(--border);
+  border-radius:12px;padding:10px 14px;font-size:16px}
+.city-result b{display:block}
+.city-result span{color:var(--dim);font-size:13px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.btn{background:var(--navy);color:var(--on-navy);border:1px solid var(--navy);border-radius:999px;
+  padding:10px 20px;font-size:16px;font-weight:700}
+.btn.gold{background:var(--gold2);border-color:var(--gold2);color:#0b1d33}
+.btn.ghost{background:transparent;color:var(--text);border-color:var(--border)}
+.btn.small{padding:7px 14px;font-size:14px;min-height:38px}
+.btn:active{transform:scale(.98)}
+select,input[type=search],input[type=text]{background:var(--surface);color:var(--text);
+  border:1px solid var(--border);border-radius:12px;padding:9px 12px;font-size:16px}
+input[type=search]{width:100%}
+.home-grid{display:grid;grid-template-columns:1fr;gap:16px}
+@media(min-width:700px){.home-grid{grid-template-columns:1fr 1fr}}
+.shortcut{display:flex;align-items:center;gap:14px;text-align:start;width:100%;
+  background:var(--surface);border:1px solid var(--border);border-radius:18px;padding:16px;
+  box-shadow:var(--shadow);color:var(--text)}
+.shortcut .ic{width:52px;height:52px;flex:none;border-radius:50%;display:grid;place-items:center;
+  background:var(--navy);color:#f3e5bb}
+.shortcut b{font-size:19px;display:block}
+.shortcut span{color:var(--dim);font-size:14px}
+svg.icn{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.qibla-flex{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.dial{width:190px;height:190px;flex:none;margin:0 auto}
+.dial .ring{fill:var(--surface2);stroke:var(--border)}
+.dial text{fill:var(--dim);font-size:13px;font-weight:700;font-family:"Tajawal",sans-serif}
+.dial .kaaba{fill:var(--gold2)}
+.dial .needle{stroke:var(--gold2);stroke-width:3;stroke-linecap:round}
+.dial.aligned .ring{stroke:var(--green);stroke-width:3}
+.surah-list{display:grid;grid-template-columns:1fr;gap:10px}
+@media(min-width:640px){.surah-list{grid-template-columns:1fr 1fr}}
+.surah{display:flex;align-items:center;gap:12px;width:100%;text-align:start;color:var(--text);
+  background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:12px 14px}
+.surah:hover{border-color:var(--gold2)}
+.surah .num{width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:50%;
+  background:var(--gold-soft);color:var(--gold);font-weight:800;border:1px solid var(--border)}
+.surah>span:nth-child(2){flex:1;min-width:0}
+.surah b{font-family:"Amiri",serif;font-size:21px;display:block;line-height:1.5;white-space:nowrap}
+@media(max-width:430px){.surah .en{display:none}}
+.surah span{color:var(--dim);font-size:13px}
+.surah .en{margin-inline-start:auto;color:var(--dim);font-size:13px;direction:ltr}
+.toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:12px 0}
+.chip{background:var(--surface);color:var(--text);border:1px solid var(--border);
+  border-radius:999px;padding:8px 16px;font-size:15px;font-weight:700;min-height:40px}
+.chip.on{background:var(--navy);color:var(--on-navy);border-color:var(--navy)}
+.basmala{text-align:center;font-size:clamp(26px,6vw,36px);color:var(--gold);
+  margin:18px 0 6px;line-height:1.8}
+.ayah{background:var(--surface);border:1px solid var(--border);border-radius:16px;
+  padding:16px 18px;margin-bottom:12px;transition:border-color .2s,background .2s}
+.ayah.playing{border-color:var(--gold2);background:var(--gold-soft)}
+.ayah .txt{font-size:var(--ayah-size,30px);line-height:2.1;cursor:pointer}
+.ayah .no{display:inline-grid;place-items:center;min-width:34px;height:34px;padding:0 6px;
+  border-radius:50%;background:var(--gold-soft);border:1px solid var(--gold2);color:var(--gold);
+  font-size:15px;font-family:"Tajawal",sans-serif;font-weight:800;vertical-align:middle;margin-inline-start:8px}
+.ayah .trans{direction:ltr;text-align:left;color:var(--dim);font-size:15px;line-height:1.6;margin-top:8px}
+.ayah .acts{display:flex;gap:8px;margin-top:10px;flex-wrap:wrap}
+.ayah.hidden-ayah .txt{filter:blur(9px);user-select:none}
+.icon-btn{background:var(--surface2);border:1px solid var(--border);color:var(--text);
+  border-radius:999px;padding:6px 14px;font-size:14px;font-weight:700;min-height:38px;
+  display:inline-flex;align-items:center;gap:6px}
+.icon-btn svg{width:17px;height:17px}
+.dhikr{background:var(--surface);border:1px solid var(--border);border-radius:18px;
+  padding:18px;margin-bottom:14px;box-shadow:var(--shadow)}
+.dhikr.done{opacity:.65;border-color:var(--green)}
+.dhikr .txt{font-size:clamp(22px,5.4vw,29px);line-height:2}
+.dhikr .meta{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+.count-btn{margin-inline-start:auto;width:74px;height:74px;border-radius:50%;flex:none;
+  background:var(--navy);color:#f3e5bb;border:3px solid var(--gold2);font-size:24px;font-weight:800}
+.dhikr.done .count-btn{background:var(--green);border-color:var(--green);color:#fff}
+.progress{height:8px;background:var(--surface2);border-radius:99px;overflow:hidden;margin:10px 0 16px}
+.progress i{display:block;height:100%;background:var(--gold2);border-radius:99px;transition:width .3s}
+.dua{background:var(--surface);border:1px solid var(--border);border-radius:18px;
+  padding:18px;margin-bottom:14px;box-shadow:var(--shadow)}
+.dua .txt{font-size:clamp(22px,5.4vw,28px);line-height:2}
+.dua .meta{display:flex;align-items:center;gap:10px;margin-top:10px}
+.dua .src{color:var(--gold);font-weight:700}
+.tasbih-wrap{text-align:center;padding:10px 0 4px}
+.tasbih-circle{width:min(270px,74vw);height:min(270px,74vw);border-radius:50%;margin:14px auto;
+  background:radial-gradient(circle at 35% 30%,var(--navy2),var(--navy) 70%);color:#f3e5bb;
+  border:5px solid var(--gold2);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+  box-shadow:var(--shadow);-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.tasbih-circle:active{transform:scale(.985)}
+.tasbih-circle .n{font-size:64px;font-weight:800;line-height:1}
+.tasbih-circle .w{font-family:"Amiri",serif;font-size:24px;padding:0 18px;line-height:1.5}
+.tasbih-circle .hint{font-size:13px;color:#cdbd8d}
+.lesson{background:var(--surface);border:1px solid var(--border);border-radius:18px;margin-bottom:14px;overflow:hidden}
+.lesson>button{width:100%;display:flex;align-items:center;gap:10px;background:none;border:0;color:var(--text);
+  padding:16px 18px;font-family:"Amiri",serif;font-size:23px;font-weight:700;text-align:start}
+.lesson .body{display:none;padding:0 18px 18px}
+.lesson.open .body{display:block}
+.rule{border-top:1px dashed var(--border);padding:14px 0 4px}
+.rule h4{margin:0 0 4px;font-size:18px}
+.rule .letters{color:var(--gold);font-weight:800}
+.example{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--surface2);
+  border:1px solid var(--border);border-radius:14px;padding:10px 14px;margin:10px 0}
+.example .snip{font-size:26px;line-height:1.9}
+nav.bottom{position:fixed;inset-inline:0;bottom:0;z-index:40;background:var(--surface);
+  border-top:1px solid var(--border);
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+nav.bottom .inner{max-width:880px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+nav.bottom button{background:none;border:0;color:var(--dim);padding:8px 2px 7px;font-size:13px;font-weight:700;
+  display:flex;flex-direction:column;align-items:center;gap:2px;min-height:58px}
+nav.bottom button svg{width:24px;height:24px}
+nav.bottom button.on{color:var(--gold)}
+#player{position:fixed;inset-inline:0;z-index:39;display:none;
+  bottom:calc(58px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:var(--navy);color:var(--on-navy);border-top:2px solid var(--gold2)}
+#player.show{display:block}
+#player .inner{max-width:880px;margin:0 auto;padding:10px 16px;display:flex;align-items:center;gap:12px}
+#player .ttl{flex:1;min-width:0}
+#player .ttl b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:16px}
+#player .ttl span{font-size:12px;color:#cdbd8d}
+#player .pbtn{width:52px;height:52px;border-radius:50%;flex:none;border:2px solid var(--gold2);
+  background:var(--gold2);color:#0b1d33;display:grid;place-items:center}
+#player .pbtn svg{width:24px;height:24px;fill:currentColor;stroke:none}
+#player .x{background:none;border:0;color:#cdbd8d;font-size:22px;width:40px;height:44px;flex:none}
+#seek{width:100%;accent-color:var(--gold2);height:32px}
+.toast{position:fixed;inset-inline:0;bottom:calc(140px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  display:flex;justify-content:center;z-index:60;pointer-events:none;opacity:0;transition:opacity .25s}
+.toast.show{opacity:1}
+.toast span{background:var(--navy);color:var(--on-navy);border:1px solid var(--gold2);
+  padding:10px 20px;border-radius:999px;font-weight:700;box-shadow:var(--shadow)}
+.err{background:#fdf0ec;border:1px solid #e5b4a4;color:#7a2d18;border-radius:14px;padding:14px 16px;margin:12px 0}
+@media (prefers-color-scheme:dark){.err{background:#3a1f16;color:#f0c4b2;border-color:#6b3a28}}
+.spin{display:inline-block;width:20px;height:20px;border:3px solid var(--border);
+  border-top-color:var(--gold2);border-radius:50%;animation:sp 0.8s linear infinite;vertical-align:-4px}
+@keyframes sp{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+footer{padding:22px 0 8px;text-align:center;color:var(--dim);font-size:13px;line-height:1.9}
+</style>
+<link rel="manifest" href="manifest.webmanifest"><script>if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js")</script></head>
+<body>
+<header class="brand">
+  <div class="wrap brand-row">
+    <img src="data:image/jpeg;base64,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" alt="شعار قناة بصائر من القرآن" width="64" height="64" />
+    <div>
+      <h1>بصائر من القرآن</h1>
+      <p>قرآن وأذكار وأدعية</p>
+    </div>
+    <div class="hijri" id="hijriBox" hidden><b id="hijriDay"></b><span id="hijriRest"></span></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <!-- الرئيسية -->
+  <section class="view active" id="view-home">
+    <div class="card">
+      <h2>مواقيت الصلاة</h2>
+      <p class="dim small" style="margin:0">في مصر وكل دول العالم: اختر دولتك ومدينتك، أو ابحث عن مدينتك، أو حدّد موقعك الحالي — وتتحدّث المواقيت واتجاه القبلة معًا.</p>
+      <div class="place-pickers">
+        <label>الدولة<select id="countrySelect" aria-label="اختر الدولة"></select></label>
+        <label>المدينة<select id="citySelect" aria-label="اختر المدينة"></select></label>
+      </div>
+      <div class="city-search">
+        <input type="search" id="citySearch" placeholder="ابحث عن أي مدينة في العالم…" aria-label="ابحث عن مدينة في العالم" />
+        <button class="btn ghost small" id="citySearchBtn">بحث</button>
+      </div>
+      <div id="cityResults"></div>
+      <div class="place-pickers methods">
+        <label>طريقة الحساب<select id="methodSelect" aria-label="طريقة حساب المواقيت"></select></label>
+        <label>وقت العصر<select id="schoolSelect" aria-label="مذهب حساب وقت العصر">
+          <option value="0">الجمهور</option><option value="1">الحنفية</option>
+        </select></label>
+      </div>
+      <div class="row" style="margin:4px 0 12px">
+        <button class="btn gold small" id="locateBtn2">تحديد موقعي الحالي</button>
+      </div>
+      <div id="prayerBody"><p class="dim"><span class="spin"></span> جارٍ تحميل المواقيت…</p></div>
+    </div>
+
+    <div class="home-grid">
+      <button class="shortcut" data-goto="quran">
+        <span class="ic"><svg class="icn" viewBox="0 0 24 24"><path d="M12 5c-2-1.6-4.5-2-8-2v16c3.5 0 6 .4 8 2 2-1.6 4.5-2 8-2V3c-3.5 0-6 .4-8 2z"/><path d="M12 5v16"/></svg></span>
+        <span><b>القرآن الكريم</b><span>قراءة واستماع وحفظ وتسميع</span></span>
+      </button>
+      <button class="shortcut" data-goto="adhkar" data-sub="morning">
+        <span class="ic"><svg class="icn" viewBox="0 0 24 24"><circle cx="12" cy="14" r="4"/><path d="M12 6V3M5.6 8.6 3.5 6.5M18.4 8.6l2.1-2.1M3 20h18M6 17H4M20 17h-2"/></svg></span>
+        <span><b>أذكار الصباح</b><span>ابدأ يومك بذكر الله</span></span>
+      </button>
+      <button class="shortcut" data-goto="adhkar" data-sub="evening">
+        <span class="ic"><svg class="icn" viewBox="0 0 24 24"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5z"/></svg></span>
+        <span><b>أذكار المساء</b><span>حصن المسلم في المساء</span></span>
+      </button>
+      <button class="shortcut" data-goto="tasbih">
+        <span class="ic"><svg class="icn" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.2"/><circle cx="18.5" cy="9" r="2.2"/><circle cx="18.5" cy="16" r="2.2"/><circle cx="12" cy="20" r="2.2"/><circle cx="5.5" cy="16" r="2.2"/><circle cx="5.5" cy="9" r="2.2"/></svg></span>
+        <span><b>عداد السبحة</b><span id="homeTasbihCount">اضغط لبدء العدّ</span></span>
+      </button>
+    </div>
+
+    <div class="card" style="margin-top:16px">
+      <h2>اتجاه القبلة</h2>
+      <div class="qibla-flex">
+        <svg class="dial" id="dial" viewBox="0 0 200 200" role="img" aria-label="بوصلة اتجاه القبلة">
+          <circle class="ring" cx="100" cy="100" r="92" stroke-width="2"/>
+          <g id="dialFace">
+            <text x="100" y="26" text-anchor="middle">شمال</text>
+            <text x="100" y="186" text-anchor="middle">جنوب</text>
+            <text x="178" y="105" text-anchor="middle">شرق</text>
+            <text x="22" y="105" text-anchor="middle">غرب</text>
+            <g id="kaabaMark">
+              <line class="needle" x1="100" y1="100" x2="100" y2="34"/>
+              <rect class="kaaba" x="88" y="14" width="24" height="20" rx="3"/>
+              <rect x="88" y="20" width="24" height="4" fill="#0b1d33"/>
+            </g>
+          </g>
+          <circle cx="100" cy="100" r="6" fill="var(--gold2)"/>
+        </svg>
+        <div style="flex:1;min-width:220px">
+          <p style="margin:4px 0">اتجاه القبلة من الشمال: <b id="qiblaBearing" style="color:var(--gold);font-size:20px">—</b></p>
+          <p class="dim" style="margin:4px 0" id="qiblaDist"></p>
+          <p class="dim small" id="compassMsg">شغّل البوصلة لتدور مع حركة الهاتف، أو استخدم الدرجة مع أي بوصلة.</p>
+          <div class="row">
+            <button class="btn gold small" id="compassBtn">تشغيل البوصلة</button>
+            <button class="btn ghost small" id="locateBtn">تحديد موقعي</button>
+          </div>
+          <p class="dim small" id="qiblaPlace"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- القرآن -->
+  <section class="view" id="view-quran">
+    <div id="surahListBox">
+      <h2 class="sec-title">سور <span class="gold">القرآن الكريم</span></h2>
+      <input type="search" id="surahSearch" placeholder="ابحث برقم السورة أو اسمها…" aria-label="بحث عن سورة" />
+      <div class="toolbar">
+        <label class="dim small" for="reciterSelect">القارئ</label>
+        <select id="reciterSelect"></select>
+      </div>
+      <div class="surah-list" id="surahList"></div>
+    </div>
+    <div id="readerBox" hidden>
+      <div class="toolbar" style="justify-content:space-between">
+        <button class="btn ghost small" id="backBtn">→ رجوع إلى السور</button>
+        <select id="reciterSelect2" aria-label="القارئ"></select>
+      </div>
+      <h2 class="sec-title" id="readerTitle" style="text-align:center"></h2>
+      <p class="dim" id="readerMeta" style="text-align:center;margin-top:-6px"></p>
+      <div class="toolbar" style="justify-content:center">
+        <button class="btn gold" id="playSurahBtn">▶ استمع إلى السورة كاملة</button>
+      </div>
+      <div class="toolbar" style="justify-content:center">
+        <label class="dim small" for="repeatSelect">تكرار الآية</label>
+        <select id="repeatSelect">
+          <option value="1">مرة واحدة</option><option value="2">مرتين</option>
+          <option value="3">٣ مرات</option><option value="5">٥ مرات</option>
+          <option value="10">١٠ مرات</option><option value="0">بلا نهاية</option>
+        </select>
+        <button class="chip" id="hideToggle">وضع التسميع</button>
+        <button class="chip" id="transToggle">الترجمة الإنجليزية</button>
+        <button class="chip" id="fontMinus" aria-label="تصغير الخط">أ−</button>
+        <button class="chip" id="fontPlus" aria-label="تكبير الخط">أ+</button>
+      </div>
+      <p class="dim small" style="text-align:center">اضغط على الآية نفسها لسماعها، واضغط عليها مرة أخرى للإيقاف المؤقت.</p>
+      <div id="readerBody"></div>
+    </div>
+  </section>
+
+  <!-- أذكار وأدعية -->
+  <section class="view" id="view-adhkar">
+    <h2 class="sec-title">أذكار <span class="gold">وأدعية</span></h2>
+    <div class="toolbar" role="tablist" aria-label="أقسام الأذكار والأدعية">
+      <button class="chip subtab" data-sub="morning">أذكار الصباح</button>
+      <button class="chip subtab" data-sub="evening">أذكار المساء</button>
+      <button class="chip subtab" data-sub="duas">أدعية</button>
+    </div>
+    <div id="adhkarBody"></div>
+  </section>
+
+  <!-- السبحة -->
+  <section class="view" id="view-tasbih">
+    <h2 class="sec-title">عداد <span class="gold">السبحة</span></h2>
+    <div class="card tasbih-wrap">
+      <div class="toolbar" style="justify-content:center" id="tasbihWords"></div>
+      <button class="tasbih-circle" id="tasbihCircle" aria-label="اضغط للعد">
+        <span class="w quran" id="tasbihWord"></span>
+        <span class="n" id="tasbihN">٠</span>
+        <span class="hint">اضغط للعدّ</span>
+      </button>
+      <div class="progress" style="max-width:420px;margin-inline:auto"><i id="tasbihBar" style="width:0%"></i></div>
+      <div class="toolbar" style="justify-content:center">
+        <span class="dim small">الهدف</span>
+        <button class="chip goal-chip" data-goal="33">٣٣</button>
+        <button class="chip goal-chip" data-goal="100">١٠٠</button>
+        <button class="chip goal-chip" data-goal="0">مفتوح</button>
+      </div>
+      <div class="toolbar" style="justify-content:center">
+        <button class="btn ghost small" id="tasbihUndo">إنقاص واحد</button>
+        <button class="btn ghost small" id="tasbihReset">إعادة التصفير</button>
+      </div>
+      <p class="dim" id="tasbihTotal"></p>
+    </div>
+  </section>
+
+  <!-- التجويد -->
+  <section class="view" id="view-tajweed">
+    <h2 class="sec-title">دروس <span class="gold">التجويد</span></h2>
+    <p class="dim">أحكام التجويد الأساسية مع أمثلة من القرآن الكريم تُسمَع وتُكرَّر للتدرب عليها.</p>
+    <div id="lessonsBody"></div>
+  </section>
+
+  <footer>
+    النص بالرسم العثماني والترجمة: AlQuran Cloud · التلاوة: Islamic Network وmp3quran · المواقيت: AlAdhan بطريقة الحساب المختارة لكل دولة · البحث عن المدن: Open-Meteo<br/>
+    الأذكار من حصن المسلم · بصائر من القرآن
+  </footer>
+</main>
+
+<div id="player" role="region" aria-label="مشغل الصوت">
+  <div class="inner">
+    <button class="pbtn" id="playerToggle" aria-label="تشغيل أو إيقاف مؤقت">
+      <svg viewBox="0 0 24 24" id="playerIcon"><path d="M7 4h4v16H7zM13 4h4v16h-4z"/></svg>
+    </button>
+    <div class="ttl"><b id="playerTitle"></b><span id="playerSub"></span>
+      <input type="range" id="seek" min="0" max="1000" value="0" aria-label="تقديم وتأخير الصوت" hidden />
+    </div>
+    <button class="x" id="playerClose" aria-label="إغلاق المشغل">✕</button>
+  </div>
+</div>
+
+<nav class="bottom" aria-label="التنقل الرئيسي">
+  <div class="inner">
+    <button data-view="home" class="on"><svg class="icn" viewBox="0 0 24 24"><path d="M4 11 12 4l8 7v9h-6v-6H10v6H4z"/></svg>الرئيسية</button>
+    <button data-view="quran"><svg class="icn" viewBox="0 0 24 24"><path d="M12 5c-2-1.6-4.5-2-8-2v16c3.5 0 6 .4 8 2 2-1.6 4.5-2 8-2V3c-3.5 0-6 .4-8 2z"/><path d="M12 5v16"/></svg>القرآن</button>
+    <button data-view="adhkar"><svg class="icn" viewBox="0 0 24 24"><path d="M20 13.5A8.5 8.5 0 1 1 10.5 4a7 7 0 0 0 9.5 9.5z"/></svg>أذكار وأدعية</button>
+    <button data-view="tasbih"><svg class="icn" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.2"/><circle cx="18.5" cy="9" r="2.2"/><circle cx="18.5" cy="16" r="2.2"/><circle cx="12" cy="20" r="2.2"/><circle cx="5.5" cy="16" r="2.2"/><circle cx="5.5" cy="9" r="2.2"/></svg>السبحة</button>
+    <button data-view="tajweed"><svg class="icn" viewBox="0 0 24 24"><path d="M5 4h14v16H5z"/><path d="M9 9h6M9 13h6M9 17h4"/></svg>التجويد</button>
+  </div>
+</nav>
+
+<div class="toast" id="toast"><span id="toastText"></span></div>
+<audio id="audio" preload="none"></audio>
+<script>
+"use strict";
+/* بصائر من القرآن — نسخة خفيفة: صفحة واحدة، بلا تخزين محلي، تفتح فورًا في كل مرة. */
+var SURAHS = [[1, "ٱلْفَاتِحَةِ", "Al-Faatiha", 7, 0], [2, "البَقَرَةِ", "Al-Baqara", 286, 1], [3, "آلِ عِمۡرَانَ", "Aal-i-Imraan", 200, 1], [4, "النِّسَاءِ", "An-Nisaa", 176, 1], [5, "المَائـِدَةِ", "Al-Maaida", 120, 1], [6, "الأَنۡعَامِ", "Al-An'aam", 165, 0], [7, "الأَعۡرَافِ", "Al-A'raaf", 206, 0], [8, "الأَنفَالِ", "Al-Anfaal", 75, 1], [9, "التَّوۡبَةِ", "At-Tawba", 129, 1], [10, "يُونُسَ", "Yunus", 109, 0], [11, "هُودٍ", "Hud", 123, 0], [12, "يُوسُفَ", "Yusuf", 111, 0], [13, "الرَّعۡدِ", "Ar-Ra'd", 43, 1], [14, "إِبۡرَاهِيمَ", "Ibrahim", 52, 0], [15, "الحِجۡرِ", "Al-Hijr", 99, 0], [16, "النَّحۡلِ", "An-Nahl", 128, 0], [17, "الإِسۡرَاءِ", "Al-Israa", 111, 0], [18, "الكَهۡفِ", "Al-Kahf", 110, 0], [19, "مَرۡيَمَ", "Maryam", 98, 0], [20, "طه", "Taa-Haa", 135, 0], [21, "الأَنبِيَاءِ", "Al-Anbiyaa", 112, 0], [22, "الحَجِّ", "Al-Hajj", 78, 1], [23, "المُؤۡمِنُونَ", "Al-Muminoon", 118, 0], [24, "النُّورِ", "An-Noor", 64, 1], [25, "الفُرۡقَانِ", "Al-Furqaan", 77, 0], [26, "الشُّعَرَاءِ", "Ash-Shu'araa", 227, 0], [27, "النَّمۡلِ", "An-Naml", 93, 0], [28, "القَصَصِ", "Al-Qasas", 88, 0], [29, "العَنكَبُوتِ", "Al-Ankaboot", 69, 0], [30, "الرُّومِ", "Ar-Room", 60, 0], [31, "لُقۡمَانَ", "Luqman", 34, 0], [32, "السَّجۡدَةِ", "As-Sajda", 30, 0], [33, "الأَحۡزَابِ", "Al-Ahzaab", 73, 1], [34, "سَبَإٍ", "Saba", 54, 0], [35, "فَاطِرٍ", "Faatir", 45, 0], [36, "يسٓ", "Yaseen", 83, 0], [37, "الصَّافَّاتِ", "As-Saaffaat", 182, 0], [38, "صٓ", "Saad", 88, 0], [39, "الزُّمَرِ", "Az-Zumar", 75, 0], [40, "غَافِرٍ", "Ghafir", 85, 0], [41, "فُصِّلَتۡ", "Fussilat", 54, 0], [42, "الشُّورَىٰ", "Ash-Shura", 53, 0], [43, "الزُّخۡرُفِ", "Az-Zukhruf", 89, 0], [44, "الدُّخَانِ", "Ad-Dukhaan", 59, 0], [45, "الجَاثِيَةِ", "Al-Jaathiya", 37, 0], [46, "الأَحۡقَافِ", "Al-Ahqaf", 35, 0], [47, "مُحَمَّدٍ", "Muhammad", 38, 1], [48, "الفَتۡحِ", "Al-Fath", 29, 1], [49, "الحُجُرَاتِ", "Al-Hujuraat", 18, 1], [50, "قٓ", "Qaaf", 45, 0], [51, "الذَّارِيَاتِ", "Adh-Dhaariyat", 60, 0], [52, "الطُّورِ", "At-Tur", 49, 0], [53, "النَّجۡمِ", "An-Najm", 62, 0], [54, "القَمَرِ", "Al-Qamar", 55, 0], [55, "الرَّحۡمَٰن", "Ar-Rahmaan", 78, 1], [56, "الوَاقِعَةِ", "Al-Waaqia", 96, 0], [57, "الحَدِيدِ", "Al-Hadid", 29, 1], [58, "المُجَادلَةِ", "Al-Mujaadila", 22, 1], [59, "الحَشۡرِ", "Al-Hashr", 24, 1], [60, "المُمۡتَحنَةِ", "Al-Mumtahana", 13, 1], [61, "الصَّفِّ", "As-Saff", 14, 1], [62, "الجُمُعَةِ", "Al-Jumu'a", 11, 1], [63, "المُنَافِقُونَ", "Al-Munaafiqoon", 11, 1], [64, "التَّغَابُنِ", "At-Taghaabun", 18, 1], [65, "الطَّلَاقِ", "At-Talaaq", 12, 1], [66, "التَّحۡرِيمِ", "At-Tahrim", 12, 1], [67, "المُلۡكِ", "Al-Mulk", 30, 0], [68, "القَلَمِ", "Al-Qalam", 52, 0], [69, "الحَاقَّةِ", "Al-Haaqqa", 52, 0], [70, "المَعَارِجِ", "Al-Ma'aarij", 44, 0], [71, "نُوحٍ", "Nooh", 28, 0], [72, "الجِنِّ", "Al-Jinn", 28, 0], [73, "المُزَّمِّلِ", "Al-Muzzammil", 20, 0], [74, "المُدَّثِّرِ", "Al-Muddaththir", 56, 0], [75, "القِيَامَةِ", "Al-Qiyaama", 40, 0], [76, "الإِنسَانِ", "Al-Insaan", 31, 1], [77, "المُرۡسَلَاتِ", "Al-Mursalaat", 50, 0], [78, "النَّبَإِ", "An-Naba", 40, 0], [79, "النَّازِعَاتِ", "An-Naazi'aat", 46, 0], [80, "عَبَسَ", "Abasa", 42, 0], [81, "التَّكۡوِيرِ", "At-Takwir", 29, 0], [82, "الانفِطَارِ", "Al-Infitaar", 19, 0], [83, "المُطَفِّفِينَ", "Al-Mutaffifin", 36, 0], [84, "الانشِقَاقِ", "Al-Inshiqaaq", 25, 0], [85, "البُرُوجِ", "Al-Burooj", 22, 0], [86, "الطَّارِقِ", "At-Taariq", 17, 0], [87, "الأَعۡلَىٰ", "Al-A'laa", 19, 0], [88, "الغَاشِيَةِ", "Al-Ghaashiya", 26, 0], [89, "الفَجۡرِ", "Al-Fajr", 30, 0], [90, "البَلَدِ", "Al-Balad", 20, 0], [91, "الشَّمۡسِ", "Ash-Shams", 15, 0], [92, "اللَّيۡلِ", "Al-Lail", 21, 0], [93, "الضُّحَىٰ", "Ad-Dhuhaa", 11, 0], [94, "الشَّرۡحِ", "Ash-Sharh", 8, 0], [95, "التِّينِ", "At-Tin", 8, 0], [96, "العَلَقِ", "Al-Alaq", 19, 0], [97, "القَدۡرِ", "Al-Qadr", 5, 0], [98, "البَيِّنَةِ", "Al-Bayyina", 8, 1], [99, "الزَّلۡزَلَةِ", "Az-Zalzala", 8, 1], [100, "العَادِيَاتِ", "Al-Aadiyaat", 11, 0], [101, "القَارِعَةِ", "Al-Qaari'a", 11, 0], [102, "التَّكَاثُرِ", "At-Takaathur", 8, 0], [103, "العَصۡرِ", "Al-Asr", 3, 0], [104, "الهُمَزَةِ", "Al-Humaza", 9, 0], [105, "الفِيلِ", "Al-Fil", 5, 0], [106, "قُرَيۡشٍ", "Quraish", 4, 0], [107, "المَاعُونِ", "Al-Maa'un", 7, 0], [108, "الكَوۡثَرِ", "Al-Kawthar", 3, 0], [109, "الكَافِرُونَ", "Al-Kaafiroon", 6, 0], [110, "النَّصۡرِ", "An-Nasr", 3, 1], [111, "المَسَدِ", "Al-Masad", 5, 0], [112, "الإِخۡلَاصِ", "Al-Ikhlaas", 4, 0], [113, "الفَلَقِ", "Al-Falaq", 5, 0], [114, "النَّاسِ", "An-Naas", 6, 0]];
+var DATA = {"MORNING_ADHKAR":[{"key":"kursi","text":"اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ","count":1,"note":"آية الكرسي · البقرة ٢٥٥"},{"key":"ikhlas","text":"قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ","count":3,"note":"سورة الإخلاص"},{"key":"falaq","text":"قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِن شَرِّ مَا خَلَقَ ۝ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ","count":3,"note":"سورة الفلق"},{"key":"nas","text":"قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَٰهِ النَّاسِ ۝ مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ","count":3,"note":"سورة الناس"},{"key":"asbahna","text":"أَصْبَحْنَا وَأَصْبَحَ الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذَا الْيَوْمِ وَخَيْرَ مَا بَعْدَهُ، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذَا الْيَوْمِ وَشَرِّ مَا بَعْدَهُ، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ","count":1},{"key":"bika","text":"اللَّهُمَّ بِكَ أَصْبَحْنَا، وَبِكَ أَمْسَيْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ النُّشُورُ","count":1},{"key":"sayyid","text":"اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ","count":1,"note":"سيد الاستغفار"},{"key":"ashhadu","text":"اللَّهُمَّ إِنِّي أَصْبَحْتُ أُشْهِدُكَ، وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلَائِكَتَكَ، وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللَّهُ لَا إِلَهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيكَ لَكَ، وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ","count":4},{"key":"nima","text":"اللَّهُمَّ مَا أَصْبَحَ بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ","count":1},{"key":"hasbi","text":"حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ، عَلَيْهِ تَوَكَّلْتُ، وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ","count":7},{"key":"bismillah","text":"بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ، وَهُوَ السَّمِيعُ الْعَلِيمُ","count":3},{"key":"raditu","text":"رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ نَبِيًّا","count":3},{"key":"ya-hayyu","text":"يَا حَيُّ يَا قَيُّومُ، بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ، وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ","count":1},{"key":"fitra","text":"أَصْبَحْنَا عَلَى فِطْرَةِ الْإِسْلَامِ، وَعَلَى كَلِمَةِ الْإِخْلَاصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ حَنِيفًا مُسْلِمًا وَمَا كَانَ مِنَ الْمُشْرِكِينَ","count":1},{"key":"afini","text":"اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَهَ إِلَّا أَنْتَ. اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكُفْرِ وَالْفَقْرِ، وَأَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ، لَا إِلَهَ إِلَّا أَنْتَ","count":3},{"key":"ilman","text":"اللَّهُمَّ إِنِّي أَسْأَلُكَ عِلْمًا نَافِعًا، وَرِزْقًا طَيِّبًا، وَعَمَلًا مُتَقَبَّلًا","count":1},{"key":"la-ilaha","text":"لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ","count":10},{"key":"subhan","text":"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ","count":100},{"key":"istighfar","text":"أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ","count":100}],"EVENING_ADHKAR":[{"key":"kursi","text":"اللَّهُ لَا إِلَٰهَ إِلَّا هُوَ الْحَيُّ الْقَيُّومُ ۚ لَا تَأْخُذُهُ سِنَةٌ وَلَا نَوْمٌ ۚ لَّهُ مَا فِي السَّمَاوَاتِ وَمَا فِي الْأَرْضِ ۗ مَن ذَا الَّذِي يَشْفَعُ عِندَهُ إِلَّا بِإِذْنِهِ ۚ يَعْلَمُ مَا بَيْنَ أَيْدِيهِمْ وَمَا خَلْفَهُمْ ۖ وَلَا يُحِيطُونَ بِشَيْءٍ مِّنْ عِلْمِهِ إِلَّا بِمَا شَاءَ ۚ وَسِعَ كُرْسِيُّهُ السَّمَاوَاتِ وَالْأَرْضَ ۖ وَلَا يَئُودُهُ حِفْظُهُمَا ۚ وَهُوَ الْعَلِيُّ الْعَظِيمُ","count":1,"note":"آية الكرسي · البقرة ٢٥٥"},{"key":"ikhlas","text":"قُلْ هُوَ اللَّهُ أَحَدٌ ۝ اللَّهُ الصَّمَدُ ۝ لَمْ يَلِدْ وَلَمْ يُولَدْ ۝ وَلَمْ يَكُن لَّهُ كُفُوًا أَحَدٌ","count":3,"note":"سورة الإخلاص"},{"key":"falaq","text":"قُلْ أَعُوذُ بِرَبِّ الْفَلَقِ ۝ مِن شَرِّ مَا خَلَقَ ۝ وَمِن شَرِّ غَاسِقٍ إِذَا وَقَبَ ۝ وَمِن شَرِّ النَّفَّاثَاتِ فِي الْعُقَدِ ۝ وَمِن شَرِّ حَاسِدٍ إِذَا حَسَدَ","count":3,"note":"سورة الفلق"},{"key":"nas","text":"قُلْ أَعُوذُ بِرَبِّ النَّاسِ ۝ مَلِكِ النَّاسِ ۝ إِلَٰهِ النَّاسِ ۝ مِن شَرِّ الْوَسْوَاسِ الْخَنَّاسِ ۝ الَّذِي يُوَسْوِسُ فِي صُدُورِ النَّاسِ ۝ مِنَ الْجِنَّةِ وَالنَّاسِ","count":3,"note":"سورة الناس"},{"key":"asbahna","text":"أَمْسَيْنَا وَأَمْسَى الْمُلْكُ لِلَّهِ، وَالْحَمْدُ لِلَّهِ، لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ، رَبِّ أَسْأَلُكَ خَيْرَ مَا فِي هَذِهِ اللَّيْلَةِ وَخَيْرَ مَا بَعْدَهَا، وَأَعُوذُ بِكَ مِنْ شَرِّ مَا فِي هَذِهِ اللَّيْلَةِ وَشَرِّ مَا بَعْدَهَا، رَبِّ أَعُوذُ بِكَ مِنَ الْكَسَلِ وَسُوءِ الْكِبَرِ، رَبِّ أَعُوذُ بِكَ مِنْ عَذَابٍ فِي النَّارِ وَعَذَابٍ فِي الْقَبْرِ","count":1},{"key":"bika","text":"اللَّهُمَّ بِكَ أَمْسَيْنَا، وَبِكَ أَصْبَحْنَا، وَبِكَ نَحْيَا، وَبِكَ نَمُوتُ، وَإِلَيْكَ الْمَصِيرُ","count":1},{"key":"sayyid","text":"اللَّهُمَّ أَنْتَ رَبِّي لَا إِلَهَ إِلَّا أَنْتَ، خَلَقْتَنِي وَأَنَا عَبْدُكَ، وَأَنَا عَلَى عَهْدِكَ وَوَعْدِكَ مَا اسْتَطَعْتُ، أَعُوذُ بِكَ مِنْ شَرِّ مَا صَنَعْتُ، أَبُوءُ لَكَ بِنِعْمَتِكَ عَلَيَّ، وَأَبُوءُ بِذَنْبِي فَاغْفِرْ لِي، فَإِنَّهُ لَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ","count":1,"note":"سيد الاستغفار"},{"key":"ashhadu","text":"اللَّهُمَّ إِنِّي أَمْسَيْتُ أُشْهِدُكَ، وَأُشْهِدُ حَمَلَةَ عَرْشِكَ، وَمَلَائِكَتَكَ، وَجَمِيعَ خَلْقِكَ، أَنَّكَ أَنْتَ اللَّهُ لَا إِلَهَ إِلَّا أَنْتَ وَحْدَكَ لَا شَرِيكَ لَكَ، وَأَنَّ مُحَمَّدًا عَبْدُكَ وَرَسُولُكَ","count":4},{"key":"nima","text":"اللَّهُمَّ مَا أَمْسَى بِي مِنْ نِعْمَةٍ أَوْ بِأَحَدٍ مِنْ خَلْقِكَ فَمِنْكَ وَحْدَكَ لَا شَرِيكَ لَكَ، فَلَكَ الْحَمْدُ وَلَكَ الشُّكْرُ","count":1},{"key":"hasbi","text":"حَسْبِيَ اللَّهُ لَا إِلَهَ إِلَّا هُوَ، عَلَيْهِ تَوَكَّلْتُ، وَهُوَ رَبُّ الْعَرْشِ الْعَظِيمِ","count":7},{"key":"bismillah","text":"بِسْمِ اللَّهِ الَّذِي لَا يَضُرُّ مَعَ اسْمِهِ شَيْءٌ فِي الْأَرْضِ وَلَا فِي السَّمَاءِ، وَهُوَ السَّمِيعُ الْعَلِيمُ","count":3},{"key":"raditu","text":"رَضِيتُ بِاللَّهِ رَبًّا، وَبِالْإِسْلَامِ دِينًا، وَبِمُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ نَبِيًّا","count":3},{"key":"ya-hayyu","text":"يَا حَيُّ يَا قَيُّومُ، بِرَحْمَتِكَ أَسْتَغِيثُ، أَصْلِحْ لِي شَأْنِي كُلَّهُ، وَلَا تَكِلْنِي إِلَى نَفْسِي طَرْفَةَ عَيْنٍ","count":1},{"key":"fitra","text":"أَمْسَيْنَا عَلَى فِطْرَةِ الْإِسْلَامِ، وَعَلَى كَلِمَةِ الْإِخْلَاصِ، وَعَلَى دِينِ نَبِيِّنَا مُحَمَّدٍ صَلَّى اللَّهُ عَلَيْهِ وَسَلَّمَ، وَعَلَى مِلَّةِ أَبِينَا إِبْرَاهِيمَ حَنِيفًا مُسْلِمًا وَمَا كَانَ مِنَ الْمُشْرِكِينَ","count":1},{"key":"afini","text":"اللَّهُمَّ عَافِنِي فِي بَدَنِي، اللَّهُمَّ عَافِنِي فِي سَمْعِي، اللَّهُمَّ عَافِنِي فِي بَصَرِي، لَا إِلَهَ إِلَّا أَنْتَ. اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْكُفْرِ وَالْفَقْرِ، وَأَعُوذُ بِكَ مِنْ عَذَابِ الْقَبْرِ، لَا إِلَهَ إِلَّا أَنْتَ","count":3},{"key":"audhu","text":"أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّاتِ مِنْ شَرِّ مَا خَلَقَ","count":3},{"key":"la-ilaha","text":"لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ، وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ","count":10},{"key":"subhan","text":"سُبْحَانَ اللَّهِ وَبِحَمْدِهِ","count":100},{"key":"istighfar","text":"أَسْتَغْفِرُ اللَّهَ وَأَتُوبُ إِلَيْهِ","count":100}],"TASBEEH":[{"key":"subhanallah","text":"سُبْحَانَ اللَّهِ"},{"key":"alhamdulillah","text":"الْحَمْدُ لِلَّهِ"},{"key":"allahu-akbar","text":"اللَّهُ أَكْبَرُ"},{"key":"la-ilaha-illallah","text":"لَا إِلَهَ إِلَّا اللَّهُ"},{"key":"astaghfirullah","text":"أَسْتَغْفِرُ اللَّهَ"},{"key":"salawat","text":"اللَّهُمَّ صَلِّ وَسَلِّمْ عَلَى نَبِيِّنَا مُحَمَّدٍ"},{"key":"hawqala","text":"لَا حَوْلَ وَلَا قُوَّةَ إِلَّا بِاللَّهِ"}],"DUAS":[{"kind":"quran","text":"رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ","source":"البقرة ٢٠١"},{"kind":"quran","text":"رَبَّنَا أَفْرِغْ عَلَيْنَا صَبْرًا وَثَبِّتْ أَقْدَامَنَا وَانصُرْنَا عَلَى الْقَوْمِ الْكَافِرِينَ","source":"البقرة ٢٥٠"},{"kind":"quran","text":"رَبَّنَا لَا تُزِغْ قُلُوبَنَا بَعْدَ إِذْ هَدَيْتَنَا وَهَبْ لَنَا مِن لَّدُنكَ رَحْمَةً ۚ إِنَّكَ أَنتَ الْوَهَّابُ","source":"آل عمران ٨"},{"kind":"quran","text":"رَبَّنَا إِنَّنَا آمَنَّا فَاغْفِرْ لَنَا ذُنُوبَنَا وَقِنَا عَذَابَ النَّارِ","source":"آل عمران ١٦"},{"kind":"quran","text":"حَسْبُنَا اللَّهُ وَنِعْمَ الْوَكِيلُ","source":"آل عمران ١٧٣"},{"kind":"quran","text":"رَبَّنَا ظَلَمْنَا أَنفُسَنَا وَإِن لَّمْ تَغْفِرْ لَنَا وَتَرْحَمْنَا لَنَكُونَنَّ مِنَ الْخَاسِرِينَ","source":"الأعراف ٢٣"},{"kind":"quran","text":"رَبَّنَا اغْفِرْ لِي وَلِوَالِدَيَّ وَلِلْمُؤْمِنِينَ يَوْمَ يَقُومُ الْحِسَابُ","source":"إبراهيم ٤١"},{"kind":"quran","text":"فَاطِرَ السَّمَاوَاتِ وَالْأَرْضِ ۚ أَنتَ وَلِيِّي فِي الدُّنْيَا وَالْآخِرَةِ ۖ تَوَفَّنِي مُسْلِمًا وَأَلْحِقْنِي بِالصَّالِحِينَ","source":"يوسف ١٠١"},{"kind":"quran","text":"رَبَّنَا آتِنَا مِن لَّدُنكَ رَحْمَةً وَهَيِّئْ لَنَا مِنْ أَمْرِنَا رَشَدًا","source":"الكهف ١٠"},{"kind":"quran","text":"رَبِّ اشْرَحْ لِي صَدْرِي ۝ وَيَسِّرْ لِي أَمْرِي ۝ وَاحْلُلْ عُقْدَةً مِّن لِّسَانِي ۝ يَفْقَهُوا قَوْلِي","source":"طه ٢٥–٢٨"},{"kind":"quran","text":"رَّبِّ زِدْنِي عِلْمًا","source":"طه ١١٤"},{"kind":"quran","text":"لَّا إِلَٰهَ إِلَّا أَنتَ سُبْحَانَكَ ۖ إِنِّي كُنتُ مِنَ الظَّالِمِينَ","source":"الأنبياء ٨٧"},{"kind":"quran","text":"وَقُل رَّبِّ أَعُوذُ بِكَ مِنْ هَمَزَاتِ الشَّيَاطِينِ ۝ وَأَعُوذُ بِكَ رَبِّ أَن يَحْضُرُونِ","source":"المؤمنون ٩٧–٩٨"},{"kind":"quran","text":"رَبَّنَا هَبْ لَنَا مِنْ أَزْوَاجِنَا وَذُرِّيَّاتِنَا قُرَّةَ أَعْيُنٍ وَاجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا","source":"الفرقان ٧٤"},{"kind":"quran","text":"رَبِّ هَبْ لِي حُكْمًا وَأَلْحِقْنِي بِالصَّالِحِينَ","source":"الشعراء ٨٣"},{"kind":"quran","text":"رَبِّ هَبْ لِي مِنَ الصَّالِحِينَ","source":"الصافات ١٠٠"},{"kind":"quran","text":"رَبَّنَا وَسِعْتَ كُلَّ شَيْءٍ رَّحْمَةً وَعِلْمًا فَاغْفِرْ لِلَّذِينَ تَابُوا وَاتَّبَعُوا سَبِيلَكَ وَقِهِمْ عَذَابَ الْجَحِيمِ","source":"غافر ٧"},{"kind":"quran","text":"رَبَّنَا اغْفِرْ لَنَا وَلِإِخْوَانِنَا الَّذِينَ سَبَقُونَا بِالْإِيمَانِ وَلَا تَجْعَلْ فِي قُلُوبِنَا غِلًّا لِّلَّذِينَ آمَنُوا ۚ رَبَّنَا إِنَّكَ رَءُوفٌ رَّحِيمٌ","source":"الحشر ١٠"},{"kind":"quran","text":"رَبَّنَا أَتْمِمْ لَنَا نُورَنَا وَاغْفِرْ لَنَا ۖ إِنَّكَ عَلَىٰ كُلِّ شَيْءٍ قَدِيرٌ","source":"التحريم ٨"},{"kind":"sunnah","text":"اللَّهُمَّ إِنَّكَ عَفُوٌّ تُحِبُّ الْعَفْوَ فَاعْفُ عَنِّي","source":"دعاء نبوي"},{"kind":"sunnah","text":"يَا مُقَلِّبَ الْقُلُوبِ ثَبِّتْ قَلْبِي عَلَى دِينِكَ","source":"دعاء نبوي"},{"kind":"sunnah","text":"اللَّهُمَّ مُصَرِّفَ الْقُلُوبِ صَرِّفْ قُلُوبَنَا عَلَى طَاعَتِكَ","source":"دعاء نبوي"},{"kind":"sunnah","text":"اللَّهُمَّ أَعِنِّي عَلَى ذِكْرِكَ وَشُكْرِكَ وَحُسْنِ عِبَادَتِكَ","source":"دعاء نبوي"},{"kind":"sunnah","text":"اللَّهُمَّ آتِ نَفْسِي تَقْوَاهَا، وَزَكِّهَا أَنْتَ خَيْرُ مَنْ زَكَّاهَا، أَنْتَ وَلِيُّهَا وَمَوْلَاهَا","source":"دعاء نبوي"},{"kind":"sunnah","text":"اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي الدُّنْيَا وَالْآخِرَةِ، اللَّهُمَّ إِنِّي أَسْأَلُكَ الْعَفْوَ وَالْعَافِيَةَ فِي دِينِي وَدُنْيَايَ وَأَهْلِي وَمَالِي","source":"دعاء نبوي"},{"kind":"sunnah","text":"اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنَ الْهَمِّ وَالْحَزَنِ، وَالْعَجْزِ وَالْكَسَلِ، وَالْبُخْلِ وَالْجُبْنِ، وَضَلَعِ الدَّيْنِ، وَغَلَبَةِ الرِّجَالِ","source":"دعاء نبوي"},{"kind":"sunnah","text":"اللَّهُمَّ إِنِّي أَسْأَلُكَ مِنَ الْخَيْرِ كُلِّهِ عَاجِلِهِ وَآجِلِهِ مَا عَلِمْتُ مِنْهُ وَمَا لَمْ أَعْلَمْ، وَأَعُوذُ بِكَ مِنَ الشَّرِّ كُلِّهِ عَاجِلِهِ وَآجِلِهِ مَا عَلِمْتُ مِنْهُ وَمَا لَمْ أَعْلَمْ","source":"دعاء نبوي"},{"kind":"sunnah","text":"اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ عِلْمٍ لَا يَنْفَعُ، وَمِنْ قَلْبٍ لَا يَخْشَعُ، وَمِنْ نَفْسٍ لَا تَشْبَعُ، وَمِنْ دَعْوَةٍ لَا يُسْتَجَابُ لَهَا","source":"دعاء نبوي"},{"kind":"sunnah","text":"اللَّهُمَّ اغْفِرْ لِي ذَنْبِي كُلَّهُ: دِقَّهُ وَجِلَّهُ، وَأَوَّلَهُ وَآخِرَهُ، وَعَلَانِيَتَهُ وَسِرَّهُ","source":"دعاء نبوي"},{"kind":"sunnah","text":"اللَّهُمَّ إِنِّي ظَلَمْتُ نَفْسِي ظُلْمًا كَثِيرًا، وَلَا يَغْفِرُ الذُّنُوبَ إِلَّا أَنْتَ، فَاغْفِرْ لِي مَغْفِرَةً مِنْ عِنْدِكَ وَارْحَمْنِي، إِنَّكَ أَنْتَ الْغَفُورُ الرَّحِيمُ","source":"دعاء نبوي"},{"kind":"sunnah","text":"اللَّهُمَّ إِنِّي أَسْأَلُكَ الْهُدَى وَالتُّقَى وَالْعَفَافَ وَالْغِنَى","source":"دعاء نبوي"},{"kind":"sunnah","text":"اللَّهُمَّ اهْدِنِي وَسَدِّدْنِي","source":"دعاء نبوي"},{"kind":"sunnah","text":"اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ زَوَالِ نِعْمَتِكَ، وَتَحَوُّلِ عَافِيَتِكَ، وَفُجَاءَةِ نِقْمَتِكَ، وَجَمِيعِ سَخَطِكَ","source":"دعاء نبوي"},{"kind":"sunnah","text":"اللَّهُمَّ إِنِّي أَسْأَلُكَ الْجَنَّةَ وَأَعُوذُ بِكَ مِنَ النَّارِ","source":"دعاء نبوي"},{"kind":"sunnah","text":"اللَّهُمَّ إِنِّي أَعُوذُ بِكَ مِنْ شَرِّ مَا عَمِلْتُ وَمِنْ شَرِّ مَا لَمْ أَعْمَلْ","source":"دعاء نبوي"},{"kind":"sunnah","text":"اللَّهُمَّ لَكَ أَسْلَمْتُ وَبِكَ آمَنْتُ وَعَلَيْكَ تَوَكَّلْتُ وَإِلَيْكَ أَنَبْتُ وَبِكَ خَاصَمْتُ، اللَّهُمَّ إِنِّي أَعُوذُ بِعِزَّتِكَ لَا إِلَهَ إِلَّا أَنْتَ أَنْ تُضِلَّنِي، أَنْتَ الْحَيُّ الَّذِي لَا يَمُوتُ وَالْجِنُّ وَالْإِنْسُ يَمُوتُونَ","source":"دعاء نبوي"},{"kind":"sunnah","text":"سُبْحَانَكَ اللَّهُمَّ وَبِحَمْدِكَ، أَشْهَدُ أَنْ لَا إِلَهَ إِلَّا أَنْتَ، أَسْتَغْفِرُكَ وَأَتُوبُ إِلَيْكَ","source":"كفارة المجلس"},{"kind":"sunnah","text":"اللَّهُمَّ ارْزُقْنِي حُبَّكَ وَحُبَّ مَنْ يَنْفَعُنِي حُبُّهُ عِنْدَكَ، اللَّهُمَّ مَا رَزَقْتَنِي مِمَّا أُحِبُّ فَاجْعَلْهُ قُوَّةً لِي فِيمَا تُحِبُّ، وَمَا زَوَيْتَ عَنِّي مِمَّا أُحِبُّ فَاجْعَلْهُ فَرَاغًا لِي فِيمَا تُحِبُّ","source":"دعاء نبوي"}],"RECITERS":[{"id":"ar.alafasy","ar":"مشاري راشد العفاسي","en":"Mishary Alafasy"},{"id":"ar.husary","ar":"محمود خليل الحصري","en":"Mahmoud Khalil Al-Husary"},{"id":"ar.abdulbasitmurattal","ar":"عبد الباسط عبد الصمد","en":"Abdul Basit Abdus Samad"},{"id":"ar.minshawi","ar":"محمد صديق المنشاوي","en":"Mohamed Siddiq El-Minshawi"},{"id":"ar.mahermuaiqly","ar":"ماهر المعيقلي","en":"Maher Al-Muaiqly"},{"id":"ar.abdurrahmaansudais","ar":"عبد الرحمن السديس","en":"Abdurrahman As-Sudais"},{"id":"ar.shaatree","ar":"أبو بكر الشاطري","en":"Abu Bakr Ash-Shaatree"}],"LESSONS":[{"id":"noon","titleAr":"النون الساكنة والتنوين","titleEn":"Noon sakinah & tanween","introAr":"إذا جاءت نون ساكنة (نْ) أو تنوين (ً ٍ ٌ) وبعدهما حرف، اختلف الحكم بحسب الحرف الذي يليهما. وهذه أهم خمسة أحكام في التجويد.","introEn":"When a silent noon (نْ) or tanween (ً ٍ ٌ) is followed by a letter, the rule depends on that letter. These are the five core rules.","rules":[{"nameAr":"الإظهار الحلقي","nameEn":"Izhar (clear pronunciation)","letters":"ء هـ ع ح غ خ","descAr":"تُنطق النون واضحة من مخرجها من غير غنّة زائدة، لأن الحرف الذي يليها من حروف الحلق.","descEn":"Pronounce the noon clearly from its articulation point, without extra ghunnah, before a throat letter.","examples":[{"surah":1,"ayah":7,"snippet":"أَنْعَمْتَ","noteAr":"نون ساكنة يليها ع","noteEn":"Noon followed by ع"},{"surah":13,"ayah":7,"snippet":"قَوْمٍ هَادٍ","noteAr":"تنوين يليه هـ","noteEn":"Tanween followed by هـ"}]},{"nameAr":"الإدغام بغنّة","nameEn":"Idgham with ghunnah","letters":"ي ن م و","descAr":"تُدغم النون في الحرف الذي يليها مع غنّة مقدارها حركتان، وهي صوت يخرج من الخيشوم.","descEn":"Merge the noon into the next letter with a two-count ghunnah (nasal sound).","examples":[{"surah":2,"ayah":8,"snippet":"مَن يَقُولُ","noteAr":"نون ساكنة يليها ي","noteEn":"Noon followed by ي"},{"surah":2,"ayah":5,"snippet":"هُدًى مِّن","noteAr":"تنوين يليه م","noteEn":"Tanween followed by م"}]},{"nameAr":"الإدغام بغير غنّة","nameEn":"Idgham without ghunnah","letters":"ل ر","descAr":"تُدغم النون في اللام أو الراء إدغامًا كاملًا من غير غنّة.","descEn":"Merge the noon fully into ل or ر with no ghunnah.","examples":[{"surah":2,"ayah":5,"snippet":"مِّن رَّبِّهِمْ","noteAr":"نون ساكنة يليها ر","noteEn":"Noon followed by ر"},{"surah":36,"ayah":58,"snippet":"رَّبٍّ رَّحِيمٍ","noteAr":"تنوين يليه ر","noteEn":"Tanween followed by ر"}]},{"nameAr":"الإقلاب","nameEn":"Iqlab","letters":"ب","descAr":"تُقلب النون ميمًا مخفاة عند الباء مع غنّة، من غير إطباق الشفتين إطباقًا تامًا.","descEn":"Turn the noon into a hidden meem before ب, with ghunnah and lips not fully closed.","examples":[{"surah":2,"ayah":27,"snippet":"مِنۢ بَعْدِ","noteAr":"قُلبت النون ميمًا قبل الباء","noteEn":"Noon becomes meem before ب"}]},{"nameAr":"الإخفاء الحقيقي","nameEn":"Ikhfa (hiding)","letters":"ص ذ ث ك ج ش ق س د ط ز ف ت ض ظ","descAr":"تُخفى النون عند الحرف الذي يليها من غير تشديد، مع غنّة مقدارها حركتان، ويقترب اللسان من مخرج الحرف التالي.","descEn":"Hide the noon before the next letter without doubling it, keeping a two-count ghunnah.","examples":[{"surah":2,"ayah":4,"snippet":"مِن قَبْلِكَ","noteAr":"نون ساكنة يليها ق","noteEn":"Noon followed by ق"},{"surah":2,"ayah":4,"snippet":"أُنزِلَ","noteAr":"نون ساكنة يليها ز","noteEn":"Noon followed by ز"}]}]},{"id":"meem","titleAr":"الميم الساكنة","titleEn":"Meem sakinah","introAr":"للميم الساكنة (مْ) ثلاثة أحكام بحسب الحرف الذي يليها.","introEn":"A silent meem (مْ) has three rules depending on the following letter.","rules":[{"nameAr":"الإخفاء الشفوي","nameEn":"Ikhfa shafawi","letters":"ب","descAr":"تُخفى الميم عند الباء مع غنّة، من غير إطباق الشفتين بقوة.","descEn":"Hide the meem before ب with ghunnah, without pressing the lips firmly.","examples":[{"surah":105,"ayah":4,"snippet":"تَرْمِيهِم بِحِجَارَةٍ","noteAr":"ميم ساكنة يليها ب","noteEn":"Meem followed by ب"}]},{"nameAr":"إدغام المثلين الصغير","nameEn":"Idgham shafawi","letters":"م","descAr":"تُدغم الميم الساكنة في الميم التي تليها مع غنّة مقدارها حركتان.","descEn":"Merge the silent meem into the following meem with a two-count ghunnah.","examples":[{"surah":104,"ayah":8,"snippet":"عَلَيْهِم مُّؤْصَدَةٌ","noteAr":"ميم ساكنة يليها م","noteEn":"Meem followed by م"}]},{"nameAr":"الإظهار الشفوي","nameEn":"Izhar shafawi","letters":"باقي الحروف","descAr":"تُنطق الميم واضحة عند سائر الحروف، مع مزيد من الانتباه عند الواو والفاء حتى لا تُخفى.","descEn":"Pronounce the meem clearly before all other letters, taking extra care before و and ف.","examples":[{"surah":1,"ayah":7,"snippet":"عَلَيْهِمْ غَيْرِ","noteAr":"ميم ساكنة يليها غ","noteEn":"Meem followed by غ"}]}]},{"id":"madd","titleAr":"المدود","titleEn":"Madd (elongation)","introAr":"المد هو إطالة صوت حرف المد: الألف والواو والياء الساكنة بعد حركة من جنسها. ويختلف طوله بحسب السبب الذي يليه: الهمزة أو السكون.","introEn":"Madd is lengthening a madd letter (ا و ي). Its length depends on what follows it: a hamza or a sukoon.","rules":[{"nameAr":"المد الطبيعي","nameEn":"Natural madd","letters":"حركتان","descAr":"المد الأصلي الذي لا يقوم الحرف إلا به، ومقداره حركتان دائمًا.","descEn":"The basic elongation, always two counts.","examples":[{"surah":2,"ayah":25,"snippet":"قَالُوا۟","noteAr":"ألف مد طبيعي","noteEn":"Natural madd with alif"}]},{"nameAr":"المد الواجب المتصل","nameEn":"Connected madd (wajib)","letters":"٤–٥ حركات","descAr":"حرف مد تليه همزة في الكلمة نفسها، فيُمد أربع حركات أو خمسًا وجوبًا.","descEn":"A madd letter followed by a hamza in the same word: four or five counts.","examples":[{"surah":110,"ayah":1,"snippet":"جَآءَ","noteAr":"ألف تليها همزة في كلمة واحدة","noteEn":"Alif then hamza in one word"}]},{"nameAr":"المد الجائز المنفصل","nameEn":"Separated madd (jaiz)","letters":"٤–٥ حركات","descAr":"حرف مد في آخر كلمة والهمزة في أول الكلمة التي تليها، فيُمد أربع حركات أو خمسًا.","descEn":"A madd letter ending a word with a hamza starting the next: four or five counts.","examples":[{"surah":2,"ayah":4,"snippet":"بِمَآ أُنزِلَ","noteAr":"الألف في آخر كلمة والهمزة في أول التي تليها","noteEn":"Alif ends a word, hamza begins the next"}]},{"nameAr":"المد اللازم","nameEn":"Necessary madd (lazim)","letters":"٦ حركات","descAr":"حرف مد يليه سكون أصلي ثابت وصلًا ووقفًا، فيُمد ست حركات لزومًا.","descEn":"A madd letter followed by an original permanent sukoon: six counts.","examples":[{"surah":1,"ayah":7,"snippet":"ٱلضَّآلِّينَ","noteAr":"ألف تليها لام مشددة","noteEn":"Alif followed by a doubled lam"}]},{"nameAr":"المد العارض للسكون","nameEn":"Madd 'arid (stopping)","letters":"٢ أو ٤ أو ٦","descAr":"حرف مد قبل آخر حرف في الكلمة، ويُسكَّن آخر حرف بسبب الوقف. فيُمد حركتين أو أربعًا أو ستًّا عند الوقف فقط.","descEn":"A madd letter before a final letter made silent by stopping: two, four or six counts when stopping.","examples":[{"surah":1,"ayah":5,"snippet":"نَسْتَعِينُ","noteAr":"الوقف عليها وسماع طول المد","noteEn":"Stop on it and hear the length"}]}]},{"id":"qalqala","titleAr":"القلقلة","titleEn":"Qalqala","introAr":"القلقلة هي اضطراب الصوت عند نطق الحرف الساكن من حروف «قطب جد» حتى تظهر له نبرة قوية. وهي صغرى في وسط الكلام، وكبرى عند الوقف.","introEn":"Qalqala is the echoing bounce when pronouncing a silent letter of ق ط ب ج د. Minor mid-word, major when stopping.","rules":[{"nameAr":"قلقلة صغرى وكبرى","nameEn":"Minor & major qalqala","letters":"ق ط ب ج د","descAr":"يُسمع صوت الدال في «قد»، ويكون صوت القاف أقوى عند الوقف على «الفلق».","descEn":"Hear the bounce on د in قَدْ, and the stronger one stopping on ٱلْفَلَقِ.","examples":[{"surah":23,"ayah":1,"snippet":"قَدْ أَفْلَحَ","noteAr":"قلقلة صغرى في الدال","noteEn":"Minor qalqala on د"},{"surah":113,"ayah":1,"snippet":"ٱلْفَلَقِ","noteAr":"قلقلة كبرى عند الوقف على القاف","noteEn":"Major qalqala stopping on ق"}]}]},{"id":"ghunnah","titleAr":"الغنّة","titleEn":"Ghunnah","introAr":"الغنّة صوت يخرج من الخيشوم (الأنف) مقداره حركتان، وأوضح ما تكون في النون والميم المشددتين.","introEn":"Ghunnah is a nasal sound of two counts, clearest on a doubled noon or meem.","rules":[{"nameAr":"النون والميم المشددتان","nameEn":"Doubled noon & meem","letters":"نّ مّ","descAr":"في كل نون أو ميم مشددة غنّة كاملة مقدارها حركتان.","descEn":"Every doubled noon or meem carries a full two-count ghunnah.","examples":[{"surah":2,"ayah":6,"snippet":"إِنَّ ٱلَّذِينَ","noteAr":"غنّة النون المشددة","noteEn":"Ghunnah on doubled noon"},{"surah":78,"ayah":1,"snippet":"عَمَّ يَتَسَآءَلُونَ","noteAr":"غنّة الميم المشددة","noteEn":"Ghunnah on doubled meem"}]}]},{"id":"lam","titleAr":"اللام الشمسية والقمرية","titleEn":"Sun & moon lam","introAr":"لام «ال» التعريف: تندمج في الحروف الشمسية فلا تُنطق، وتُنطق واضحة مع الحروف القمرية.","introEn":"The lam of ال: it merges silently into sun letters, and is pronounced clearly before moon letters.","rules":[{"nameAr":"اللام الشمسية","nameEn":"Sun lam","letters":"ت ث د ذ ر ز س ش ص ض ط ظ ل ن","descAr":"لا تُنطق اللام، ويُشدَّد الحرف الذي يليها.","descEn":"The lam is silent and the next letter is doubled.","examples":[{"surah":91,"ayah":1,"snippet":"وَٱلشَّمْسِ","noteAr":"اندمجت اللام في الشين","noteEn":"Lam merged into ش"}]},{"nameAr":"اللام القمرية","nameEn":"Moon lam","letters":"ا ب غ ح ج ك و خ ف ع ق ي م هـ","descAr":"تُنطق اللام ساكنة واضحة من غير تشديد الحرف الذي يليها.","descEn":"The lam is pronounced clearly with sukoon, next letter undoubled.","examples":[{"surah":54,"ayah":1,"snippet":"ٱلْقَمَرُ","noteAr":"اللام ظاهرة قبل القاف","noteEn":"Lam pronounced before ق"},{"surah":113,"ayah":1,"snippet":"ٱلْفَلَقِ","noteAr":"اللام ظاهرة قبل الفاء","noteEn":"Lam pronounced before ف"}]}]}]};
+var RECITER_AUDIO = {
+  "ar.alafasy":{bitrates:[64,128],everyAyah:"Alafasy_64kbps",surah:"mishary-alafasy/r1"},
+  "ar.husary":{bitrates:[64,128],everyAyah:"Husary_64kbps",surah:"mahmoud-husary/r1"},
+  "ar.abdulbasitmurattal":{bitrates:[64,192],everyAyah:"Abdul_Basit_Murattal_64kbps",surah:"abdulbasit-abdulsamad/r3"},
+  "ar.minshawi":{bitrates:[128],everyAyah:"Minshawy_Murattal_128kbps",surah:"muhammad-minshawi/r1"},
+  "ar.mahermuaiqly":{bitrates:[64,128],everyAyah:"MaherAlMuaiqly128kbps",surah:"maher-muaiqly/r1"},
+  "ar.abdurrahmaansudais":{bitrates:[64,192],everyAyah:"Abdurrahmaan_As-Sudais_192kbps",surah:"abdulrahman-sudais/r1"},
+  "ar.shaatree":{bitrates:[64,128],everyAyah:"Abu_Bakr_Ash-Shaatree_128kbps",surah:"abubakr-shatri/r1"}
+};
+/* الدول والمدن: [الدولة, رمزها, طريقة الحساب, العصر (٠ جمهور/١ حنفية), [[المدينة, خط العرض, خط الطول], ...]] */
+var COUNTRY_GROUPS = [
+["الدول العربية",[
+["مصر","EG",5,0,[["القاهرة",30.0444,31.2357],["الجيزة",30.0131,31.2089],["الإسكندرية",31.2001,29.9187],["المنصورة",31.0409,31.3785],["طنطا",30.7865,31.0004],["الزقازيق",30.5877,31.502],["بورسعيد",31.2653,32.3019],["الإسماعيلية",30.5965,32.2715],["السويس",29.9668,32.5498],["الفيوم",29.3084,30.8428],["المنيا",28.1099,30.7503],["أسيوط",27.1809,31.1837],["سوهاج",26.557,31.6948],["قنا",26.1642,32.7267],["الأقصر",25.6872,32.6396],["أسوان",24.0889,32.8998],["الغردقة",27.2579,33.8116],["شرم الشيخ",27.9158,34.331]]],
+["السعودية","SA",4,0,[["مكة المكرمة",21.4225,39.8262],["المدينة المنورة",24.5247,39.5692],["الرياض",24.7136,46.6753],["جدة",21.4858,39.1925],["الدمام",26.4207,50.0888],["الخبر",26.2172,50.1971],["الطائف",21.2854,40.5129],["أبها",18.2465,42.5117],["تبوك",28.3838,36.555],["حائل",27.5114,41.7208],["بريدة",26.326,43.975],["جازان",16.8892,42.5706],["ينبع",24.0895,38.0618]]],
+["الإمارات","AE",16,0,[["دبي",25.2048,55.2708],["أبوظبي",24.4539,54.3773],["الشارقة",25.3463,55.4209],["عجمان",25.4052,55.5136],["العين",24.2075,55.7447],["رأس الخيمة",25.8007,55.9762],["الفجيرة",25.1288,56.3265],["أم القيوين",25.5647,55.5552]]],
+["قطر","QA",10,0,[["الدوحة",25.2854,51.531],["الريان",25.2919,51.4244],["الوكرة",25.1659,51.6],["الخور",25.6804,51.4969]]],
+["الكويت","KW",9,0,[["مدينة الكويت",29.3759,47.9774],["حولي",29.3325,48.0286],["السالمية",29.3336,48.0783],["الجهراء",29.3375,47.6581],["الأحمدي",29.0769,48.0838]]],
+["عُمان","OM",8,0,[["مسقط",23.588,58.3829],["صلالة",17.0151,54.0924],["صحار",24.3428,56.7323],["نزوى",22.9333,57.5333],["صور",22.5667,59.5289]]],
+["البحرين","BH",8,0,[["المنامة",26.2285,50.586],["المحرق",26.2572,50.6119],["الرفاع",26.1299,50.555],["مدينة عيسى",26.1736,50.5478]]],
+["الأردن","JO",23,0,[["عمّان",31.9454,35.9284],["الزرقاء",32.0728,36.088],["إربد",32.5556,35.85],["العقبة",29.5267,35.0078],["السلط",32.0392,35.7272],["مادبا",31.7167,35.8],["الكرك",31.1853,35.7048]]],
+["فلسطين","PS",3,0,[["القدس",31.7683,35.2137],["غزة",31.5017,34.4668],["رام الله",31.9038,35.2034],["نابلس",32.2211,35.2544],["الخليل",31.5326,35.0958],["جنين",32.4614,35.3],["بيت لحم",31.7054,35.2024],["خان يونس",31.3462,34.3027],["رفح",31.287,34.2595]]],
+["لبنان","LB",3,0,[["بيروت",33.8938,35.5018],["طرابلس",34.4367,35.8497],["صيدا",33.5615,35.3753],["صور",33.2705,35.2038],["زحلة",33.8463,35.902],["بعلبك",34.0058,36.2181]]],
+["سوريا","SY",3,1,[["دمشق",33.5138,36.2765],["حلب",36.2021,37.1343],["حمص",34.7324,36.7137],["اللاذقية",35.5407,35.792],["حماة",35.1318,36.7578],["طرطوس",34.889,35.8866],["درعا",32.6189,36.1021],["دير الزور",35.3359,40.1408],["الرقة",35.9594,39.0089],["إدلب",35.9306,36.6339]]],
+["العراق","IQ",3,1,[["بغداد",33.3152,44.3661],["البصرة",30.5085,47.7804],["الموصل",36.345,43.1575],["أربيل",36.1901,44.0094],["النجف",31.9959,44.33],["كربلاء",32.616,44.0249],["كركوك",35.4681,44.3922],["السليمانية",35.5611,45.43],["الناصرية",31.0439,46.2578],["الرمادي",33.4206,43.3077]]],
+["اليمن","YE",3,0,[["صنعاء",15.3694,44.191],["عدن",12.7855,45.0187],["تعز",13.5795,44.0209],["الحديدة",14.7979,42.9545],["المكلا",14.5425,49.1243],["إب",13.9667,44.1833],["ذمار",14.5428,44.405]]],
+["ليبيا","LY",3,0,[["طرابلس",32.8966,13.1938],["بنغازي",32.1167,20.0667],["مصراتة",32.3754,15.0925],["سبها",27.0377,14.4283],["الزاوية",32.7529,12.7278],["طبرق",32.0836,23.9764],["البيضاء",32.7627,21.7551]]],
+["تونس","TN",18,0,[["تونس",36.8065,10.1815],["صفاقس",34.7406,10.7603],["سوسة",35.8256,10.6084],["قابس",33.8815,10.0982],["بنزرت",37.2744,9.8739],["القيروان",35.6781,10.0963],["قفصة",34.425,8.7842]]],
+["الجزائر","DZ",19,0,[["الجزائر العاصمة",36.7538,3.0588],["وهران",35.6969,-0.6331],["قسنطينة",36.365,6.6147],["عنابة",36.9,7.7667],["البليدة",36.47,2.83],["سطيف",36.19,5.41],["تلمسان",34.8828,-1.3167],["ورقلة",31.949,5.325],["بشار",31.6167,-2.2167],["تمنراست",22.785,5.5228]]],
+["المغرب","MA",21,0,[["الرباط",34.0209,-6.8416],["الدار البيضاء",33.5731,-7.5898],["مراكش",31.6295,-7.9811],["فاس",34.0181,-5.0078],["طنجة",35.7595,-5.834],["أكادير",30.4278,-9.5981],["مكناس",33.8731,-5.5407],["وجدة",34.6814,-1.9086],["العيون",27.1253,-13.1625],["الداخلة",23.6848,-15.9579]]],
+["السودان","SD",3,0,[["الخرطوم",15.5007,32.5599],["أم درمان",15.6445,32.4777],["بورتسودان",19.6158,37.2164],["كسلا",15.45,36.4],["نيالا",12.05,24.8833],["الأبيض",13.1833,30.2167],["ود مدني",14.4012,33.5199]]],
+["موريتانيا","MR",3,0,[["نواكشوط",18.0858,-15.9785],["نواذيبو",20.9333,-17.0333],["روصو",16.5167,-15.8],["كيفة",16.6167,-11.4]]],
+["الصومال","SO",3,0,[["مقديشو",2.0469,45.3182],["هرجيسا",9.5624,44.077],["غاروي",8.4067,48.4845],["كيسمايو",-0.3582,42.5454],["بيدوا",3.1167,43.65],["بوصاصو",11.2842,49.1816]]],
+["جيبوتي","DJ",3,0,[["جيبوتي",11.5721,43.1456],["علي صبيح",11.155,42.712],["تاجورة",11.7833,42.8833]]],
+["جزر القمر","KM",3,0,[["موروني",-11.7172,43.2473],["موتسامودو",-12.1667,44.4],["فومبوني",-12.2833,43.7333]]]
+]],
+["آسيا",[
+["تركيا","TR",13,1,[["إسطنبول",41.0082,28.9784],["أنقرة",39.9334,32.8597],["إزمير",38.4237,27.1428],["بورصة",40.1885,29.061],["أنطاليا",36.8841,30.7056],["قونيا",37.8746,32.4932],["غازي عنتاب",37.0662,37.3833],["طرابزون",41.0027,39.7168],["أرضروم",39.9043,41.2679],["ديار بكر",37.9144,40.2306]]],
+["إيران","IR",7,0,[["طهران",35.6892,51.389],["مشهد",36.2605,59.6168],["أصفهان",32.6546,51.668],["شيراز",29.5918,52.5837],["تبريز",38.0962,46.2738],["قم",34.6416,50.8746],["الأهواز",31.3183,48.6706],["بندر عباس",27.1832,56.2666]]],
+["أفغانستان","AF",1,1,[["كابل",34.5553,69.2075],["هرات",34.3529,62.204],["قندهار",31.6289,65.7372],["مزار شريف",36.709,67.1109],["جلال آباد",34.4265,70.4515]]],
+["باكستان","PK",1,1,[["كراتشي",24.8608,67.0011],["لاهور",31.5497,74.3436],["إسلام آباد",33.7294,73.0931],["راولبندي",33.5651,73.0169],["فيصل آباد",31.4504,73.135],["ملتان",30.1575,71.5249],["بيشاور",33.9933,71.5919],["كويتا",30.1798,66.975],["حيدر آباد",25.396,68.3578]]],
+["الهند","IN",1,1,[["دلهي",28.6139,77.209],["مومباي",19.076,72.8777],["حيدر آباد",17.385,78.4867],["بنغالورو",12.9716,77.5946],["تشيناي",13.0827,80.2707],["كولكاتا",22.5726,88.3639],["لكناو",26.8467,80.9462],["أحمد آباد",23.0225,72.5714],["جايبور",26.9124,75.7873],["سريناغار",34.0837,74.7973],["كوتشي",9.9312,76.2673],["غواهاتي",26.1445,91.7362]]],
+["بنغلاديش","BD",1,1,[["دكا",23.8103,90.4125],["تشاتوغرام",22.3569,91.7832],["خولنا",22.8456,89.5403],["راجشاهي",24.3745,88.6042],["سيلهيت",24.9045,91.8611],["باريشال",22.701,90.3535]]],
+["نيبال","NP",1,1,[["كاتماندو",27.7103,85.3222],["بوخارا",28.2096,83.9856],["بيرغونج",27.01,84.88]]],
+["سريلانكا","LK",3,0,[["كولومبو",6.9271,79.8612],["كاندي",7.2906,80.6337],["جافنا",9.6615,80.0255],["غالي",6.0535,80.221]]],
+["المالديف","MV",3,0,[["ماليه",4.1755,73.5093],["أدو",-0.6413,73.158]]],
+["إندونيسيا","ID",20,0,[["جاكرتا",-6.2088,106.8456],["سورابايا",-7.2575,112.7521],["باندونغ",-6.9175,107.6191],["ميدان",3.5952,98.6722],["سمارانغ",-6.9667,110.4167],["ماكاسار",-5.1477,119.4327],["بالمبانغ",-2.9761,104.7754],["يوغياكارتا",-7.7956,110.3695],["دينباسار",-8.6705,115.2126],["باندا آتشيه",5.5483,95.3238],["بونتياناك",-0.0263,109.3425],["جايابورا",-2.5489,140.7017]]],
+["ماليزيا","MY",17,0,[["كوالالمبور",3.139,101.6869],["جورج تاون",5.4141,100.3288],["جوهور بهرو",1.4927,103.7414],["إيبوه",4.5975,101.0901],["شاه علم",3.0738,101.5183],["كوتشينغ",1.5497,110.3592],["كوتا كينابالو",5.9804,116.0735],["كوالا ترينغانو",5.3296,103.137],["كوتا بهارو",6.1254,102.2381],["ملقا",2.1896,102.2501]]],
+["سنغافورة","SG",11,0,[["سنغافورة",1.3521,103.8198]]],
+["بروناي","BN",3,0,[["بندر سري بكاوان",4.9031,114.9398],["كوالا بلايت",4.582,114.194]]],
+["تايلاند","TH",3,0,[["بانكوك",13.7563,100.5018],["تشيانغ ماي",18.7883,98.9853],["هات ياي",7.0086,100.4747],["باتاني",6.8695,101.2503],["بوكيت",7.8804,98.3923]]],
+["الفلبين","PH",3,0,[["مانيلا",14.5995,120.9842],["كيزون سيتي",14.676,121.0437],["دافاو",7.1907,125.4553],["سيبو",10.3157,123.8854],["زامبوانغا",6.9214,122.079],["مراوي",8,124.3],["كوتاباتو",7.2172,124.25]]],
+["ميانمار","MM",3,1,[["يانغون",16.8409,96.1735],["ماندالاي",21.9588,96.0891],["نايبيداو",19.7633,96.0785],["سيتوي",20.148,92.898]]],
+["كمبوديا","KH",3,0,[["بنوم بنه",11.5449,104.8922],["سييم ريب",13.3633,103.8564],["كامبونغ تشام",11.9934,105.4635]]],
+["فيتنام","VN",3,0,[["هانوي",21.0278,105.8342],["مدينة هو تشي منه",10.8231,106.6297],["دا نانغ",16.0544,108.2022],["تشاو دوك",10.7,105.1167]]],
+["الصين","CN",3,1,[["بكين",39.9042,116.4074],["شنغهاي",31.2304,121.4737],["قوانغتشو",23.1291,113.2644],["أورومتشي",43.8256,87.6168],["لانتشو",36.0611,103.8343],["ينتشوان",38.4872,106.2309],["كونمينغ",25.0389,102.7183],["شيآن",34.3416,108.9398],["هونغ كونغ",22.3193,114.1694]]],
+["اليابان","JP",3,0,[["طوكيو",35.6762,139.6503],["أوساكا",34.6937,135.5023],["ناغويا",35.1815,136.9066],["فوكوكا",33.5904,130.4017],["سابورو",43.0618,141.3545]]],
+["كوريا الجنوبية","KR",3,0,[["سول",37.5665,126.978],["بوسان",35.1796,129.0756],["إنتشون",37.4563,126.7052],["دايغو",35.8714,128.6014]]],
+["كازاخستان","KZ",3,1,[["أستانا",51.1694,71.4491],["ألماتي",43.222,76.8512],["شيمكنت",42.3417,69.5901],["أكتوبي",50.2839,57.167],["كاراغاندا",49.8067,73.0855]]],
+["أوزبكستان","UZ",3,1,[["طشقند",41.2995,69.2401],["سمرقند",39.6542,66.9597],["بخارى",39.7747,64.4286],["أنديجان",40.7821,72.3442],["نامانغان",41.0011,71.6676],["فرغانة",40.3864,71.7843]]],
+["قيرغيزستان","KG",3,1,[["بيشكيك",42.8746,74.5698],["أوش",40.5283,72.7985],["جلال آباد",40.9333,72.9833]]],
+["طاجيكستان","TJ",3,1,[["دوشانبي",38.5598,68.787],["خوجند",40.2827,69.6223],["كولوب",37.9111,69.7833]]],
+["تركمانستان","TM",3,1,[["عشق آباد",37.9601,58.3261],["تركمن آباد",39.0733,63.5786],["داشوغوز",41.8364,59.9661]]],
+["أذربيجان","AZ",3,0,[["باكو",40.4093,49.8671],["كنجة",40.6828,46.3606],["سومقاييت",40.5897,49.6686],["لنكران",38.7543,48.8506]]],
+["جورجيا","GE",3,1,[["تبليسي",41.7151,44.8271],["باتومي",41.6168,41.6367]]],
+["أرمينيا","AM",3,0,[["يريفان",40.1872,44.5152]]]
+]],
+["أفريقيا",[
+["نيجيريا","NG",3,0,[["لاغوس",6.5244,3.3792],["أبوجا",9.0765,7.3986],["كانو",12.0022,8.592],["إبادان",7.3775,3.947],["كادونا",10.5105,7.4165],["مايدوجوري",11.8333,13.15],["سوكوتو",13.0059,5.2476],["بورت هاركورت",5.0159,6.9746]]],
+["إثيوبيا","ET",3,0,[["أديس أبابا",8.9806,38.7578],["دير داوا",9.6009,41.8501],["ميكيلي",13.4967,39.4767],["هواسا",7.0504,38.4955],["جيجيغا",9.35,42.8]]],
+["كينيا","KE",3,0,[["نيروبي",-1.2921,36.8219],["مومباسا",-4.0435,39.6682],["كيسومو",-0.0917,34.768],["إلدوريت",0.5143,35.2698],["غاريسا",-0.4532,39.6461]]],
+["تنزانيا","TZ",3,0,[["دار السلام",-6.7924,39.2083],["دودوما",-6.163,35.7516],["موانزا",-2.5164,32.9175],["أروشا",-3.3869,36.683],["زنجبار",-6.1659,39.2026]]],
+["أوغندا","UG",3,0,[["كامبالا",0.3476,32.5825],["جينجا",0.4244,33.2042],["مبالي",1.0821,34.175]]],
+["غانا","GH",3,0,[["أكرا",5.6037,-0.187],["كوماسي",6.6885,-1.6244],["تامالي",9.4008,-0.8393]]],
+["السنغال","SN",3,0,[["داكار",14.7167,-17.4677],["تييس",14.791,-16.9256],["سان لويس",16.0326,-16.4818],["طوبى",14.85,-15.8833]]],
+["مالي","ML",3,0,[["باماكو",12.6392,-8.0029],["سيكاسو",11.3167,-5.6667],["تمبكتو",16.7666,-3.0026],["غاو",16.2667,-0.0333]]],
+["النيجر","NE",3,0,[["نيامي",13.5126,2.1128],["زندر",13.8,8.9833],["مارادي",13.5,7.1]]],
+["بوركينا فاسو","BF",3,0,[["واغادوغو",12.3714,-1.5197],["بوبو ديولاسو",11.1772,-4.2979]]],
+["غينيا","GN",3,0,[["كوناكري",9.6412,-13.5784],["كانكان",10.3833,-9.3],["لابي",11.3167,-12.2833]]],
+["الكاميرون","CM",3,0,[["ياوندي",3.848,11.5021],["دوالا",4.0511,9.7679],["غاروا",9.3,13.4],["ماروا",10.59,14.32]]],
+["تشاد","TD",3,0,[["نجامينا",12.1348,15.0557],["أبشي",13.8292,20.8324],["موندو",8.5667,16.0833]]],
+["إريتريا","ER",3,0,[["أسمرة",15.3229,38.9251],["مصوع",15.6097,39.4714]]],
+["جنوب أفريقيا","ZA",3,0,[["جوهانسبرغ",-26.2041,28.0473],["كيب تاون",-33.9249,18.4241],["ديربان",-29.8587,31.0218],["بريتوريا",-25.7479,28.2293],["بورت إليزابيث",-33.9608,25.6022]]],
+["موزمبيق","MZ",3,0,[["مابوتو",-25.9155,32.5729],["بيرا",-19.8436,34.8389],["نامبولا",-15.1165,39.2666]]],
+["مدغشقر","MG",3,0,[["أنتاناناريفو",-18.8792,47.5079],["ماهاجانغا",-15.7167,46.3167],["تواماسينا",-18.1492,49.4023]]]
+]],
+["أوروبا",[
+["المملكة المتحدة","GB",3,1,[["لندن",51.5074,-0.1278],["برمنغهام",52.4862,-1.8904],["مانشستر",53.4808,-2.2426],["ليدز",53.8008,-1.5491],["غلاسكو",55.8642,-4.2518],["برادفورد",53.796,-1.7594],["ليستر",52.6369,-1.1398],["شيفيلد",53.3811,-1.4701],["ليفربول",53.4084,-2.9916],["إدنبرة",55.9533,-3.1883],["كارديف",51.4816,-3.1791],["بلفاست",54.5973,-5.9301]]],
+["أيرلندا","IE",3,0,[["دبلن",53.3498,-6.2603],["كورك",51.8985,-8.4756],["غالواي",53.2707,-9.0568],["ليمريك",52.6638,-8.6267]]],
+["فرنسا","FR",12,0,[["باريس",48.8566,2.3522],["مرسيليا",43.2965,5.3698],["ليون",45.764,4.8357],["تولوز",43.6047,1.4442],["ليل",50.6292,3.0573],["بوردو",44.8378,-0.5792],["نانت",47.2184,-1.5536],["ستراسبورغ",48.5734,7.7521],["نيس",43.7102,7.262],["مونبلييه",43.6108,3.8767]]],
+["ألمانيا","DE",3,1,[["برلين",52.52,13.405],["هامبورغ",53.5511,9.9937],["ميونخ",48.1351,11.582],["كولونيا",50.9375,6.9603],["فرانكفورت",50.1109,8.6821],["شتوتغارت",48.7758,9.1829],["دوسلدورف",51.2277,6.7735],["دورتموند",51.5136,7.4653],["إسن",51.4556,7.0116],["لايبزيغ",51.3397,12.3731],["هانوفر",52.3759,9.732],["نورمبرغ",49.4521,11.0767]]],
+["هولندا","NL",3,0,[["أمستردام",52.3676,4.9041],["روتردام",51.9244,4.4777],["لاهاي",52.0705,4.3007],["أوترخت",52.0907,5.1214],["آيندهوفن",51.4416,5.4697]]],
+["بلجيكا","BE",3,0,[["بروكسل",50.8503,4.3517],["أنتويرب",51.2194,4.4025],["غنت",51.0543,3.7174],["شارلروا",50.4114,4.4445],["لييج",50.6326,5.5797]]],
+["إسبانيا","ES",3,0,[["مدريد",40.4168,-3.7038],["برشلونة",41.3874,2.1686],["فالنسيا",39.4699,-0.3763],["إشبيلية",37.3891,-5.9845],["ملقة",36.7213,-4.4214],["غرناطة",37.1773,-3.5986],["بلباو",43.263,-2.935],["بالما",39.5696,2.6502]]],
+["البرتغال","PT",22,0,[["لشبونة",38.7223,-9.1393],["بورتو",41.1579,-8.6291],["فارو",37.0194,-7.9322],["براغا",41.5454,-8.4265]]],
+["إيطاليا","IT",3,0,[["روما",41.9028,12.4964],["ميلانو",45.4642,9.19],["نابولي",40.8518,14.2681],["تورينو",45.0703,7.6869],["بولونيا",44.4949,11.3426],["فلورنسا",43.7696,11.2558],["باليرمو",38.1157,13.3615],["كاتانيا",37.5079,15.083]]],
+["سويسرا","CH",3,0,[["زيورخ",47.3769,8.5417],["جنيف",46.2044,6.1432],["بازل",47.5596,7.5886],["برن",46.948,7.4474],["لوزان",46.5197,6.6323]]],
+["النمسا","AT",3,1,[["فيينا",48.2082,16.3738],["غراتس",47.0707,15.4395],["لينتس",48.3069,14.2858],["سالزبورغ",47.8095,13.055],["إنسبروك",47.2692,11.4041]]],
+["السويد","SE",3,0,[["ستوكهولم",59.3293,18.0686],["غوتنبرغ",57.7089,11.9746],["مالمو",55.605,13.0038],["أوبسالا",59.8586,17.6389],["أوريبرو",59.2753,15.2134]]],
+["النرويج","NO",3,0,[["أوسلو",59.9139,10.7522],["بيرغن",60.3913,5.3221],["تروندهايم",63.4305,10.3951],["ستافانغر",58.97,5.7331],["ترومسو",69.6492,18.9553]]],
+["الدنمارك","DK",3,0,[["كوبنهاغن",55.6761,12.5683],["آرهوس",56.1629,10.2039],["أودنسه",55.4038,10.4024],["آلبورغ",57.0488,9.9217]]],
+["فنلندا","FI",3,0,[["هلسنكي",60.1699,24.9384],["إسبو",60.2055,24.6559],["تامبيري",61.4978,23.761],["توركو",60.4518,22.2666],["أولو",65.0121,25.4651]]],
+["بولندا","PL",3,0,[["وارسو",52.2297,21.0122],["كراكوف",50.0647,19.945],["غدانسك",54.352,18.6466],["فروتسواف",51.1079,17.0385],["بوزنان",52.4064,16.9252],["بياويستوك",53.1325,23.1688]]],
+["التشيك","CZ",3,0,[["براغ",50.0755,14.4378],["برنو",49.1951,16.6068],["أوسترافا",49.8209,18.2625]]],
+["المجر","HU",3,0,[["بودابست",47.4979,19.0402],["دبرتسن",47.5316,21.6273]]],
+["البوسنة والهرسك","BA",3,1,[["سراييفو",43.8563,18.4131],["بانيا لوكا",44.7722,17.191],["توزلا",44.5384,18.6671],["موستار",43.3438,17.8078]]],
+["ألبانيا","AL",3,1,[["تيرانا",41.3275,19.8187],["دوريس",41.3236,19.4414],["شكودرا",42.0683,19.5126]]],
+["كوسوفو","XK",3,1,[["بريشتينا",42.6629,21.1655],["بريزرن",42.2139,20.7397]]],
+["مقدونيا الشمالية","MK",3,1,[["سكوبيه",41.9973,21.428],["تيتوفو",42.0106,20.9714],["بيتولا",41.0314,21.3347]]],
+["الجبل الأسود","ME",3,1,[["بودغوريتسا",42.4304,19.2594],["بار",42.0931,19.1003],["أولتسيني",41.9295,19.2053]]],
+["صربيا","RS",3,1,[["بلغراد",44.8176,20.4569],["نوفي بازار",43.1367,20.5122],["نيش",43.3209,21.8958]]],
+["كرواتيا","HR",3,1,[["زغرب",45.815,15.9819],["سبليت",43.5081,16.4402],["رييكا",45.3271,14.4422]]],
+["سلوفينيا","SI",3,1,[["ليوبليانا",46.0569,14.5058],["ماريبور",46.5547,15.6459]]],
+["بلغاريا","BG",3,1,[["صوفيا",42.6977,23.3219],["بلوفديف",42.1354,24.7453],["فارنا",43.2141,27.9147]]],
+["رومانيا","RO",3,1,[["بوخارست",44.4268,26.1025],["كونستانتسا",44.1598,28.6348],["كلوج",46.7712,23.6236]]],
+["اليونان","GR",3,0,[["أثينا",37.9838,23.7275],["سالونيك",40.6401,22.9444],["كوموتيني",41.1178,25.4062]]],
+["قبرص","CY",3,1,[["نيقوسيا",35.1856,33.3823],["ليماسول",34.7071,33.0226],["لارنكا",34.9003,33.6232],["فاماغوستا",35.1255,33.9342]]],
+["روسيا","RU",14,1,[["موسكو",55.7558,37.6173],["سان بطرسبرغ",59.9343,30.3351],["قازان",55.7887,49.1221],["أوفا",54.7388,55.9721],["غروزني",43.3178,45.6949],["محج قلعة",42.9849,47.5047],["يكاترينبورغ",56.8389,60.6454],["نوفوسيبيرسك",55.0084,82.9357],["كراسنويارسك",56.0184,92.8672],["فلاديفوستوك",43.1155,131.8855],["سوتشي",43.5855,39.7231],["سمارة",53.1959,50.1002]]],
+["أوكرانيا","UA",3,1,[["كييف",50.4501,30.5234],["لفيف",49.8397,24.0297],["أوديسا",46.4825,30.7233],["خاركيف",49.9935,36.2304],["دنيبرو",48.4647,35.0462]]],
+["بيلاروس","BY",3,1,[["مينسك",53.9006,27.559],["غوميل",52.4345,30.9754],["غرودنو",53.6694,23.8131]]],
+["آيسلندا","IS",3,0,[["ريكيافيك",64.1466,-21.9426]]]
+]],
+["الأمريكتان وأوقيانوسيا",[
+["الولايات المتحدة","US",2,0,[["نيويورك",40.7128,-74.006],["لوس أنجلوس",34.0522,-118.2437],["شيكاغو",41.8781,-87.6298],["هيوستن",29.7604,-95.3698],["فينيكس",33.4484,-112.074],["فيلادلفيا",39.9526,-75.1652],["سان أنطونيو",29.4241,-98.4936],["سان دييغو",32.7157,-117.1611],["دالاس",32.7767,-96.797],["سان خوسيه",37.3387,-121.8853],["أوستن",30.2672,-97.7431],["كولومبوس",39.9612,-82.9988],["شارلوت",35.2271,-80.8431],["سان فرانسيسكو",37.7749,-122.4194],["سياتل",47.6062,-122.3321],["دنفر",39.7392,-104.9903],["واشنطن",38.9072,-77.0369],["بوسطن",42.3601,-71.0589],["ناشفيل",36.1627,-86.7816],["ديترويت",42.3314,-83.0458],["بورتلاند",45.5152,-122.6784],["لاس فيغاس",36.1699,-115.1398],["أتلانتا",33.749,-84.388],["ميامي",25.7617,-80.1918],["مينيابوليس",44.9778,-93.265],["أورلاندو",28.5383,-81.3792],["أنكوراج",61.2181,-149.9003],["هونولولو",21.3099,-157.8581]]],
+["كندا","CA",2,0,[["تورونتو",43.6532,-79.3832],["مونتريال",45.5019,-73.5674],["فانكوفر",49.2827,-123.1207],["كالغاري",51.0447,-114.0719],["إدمونتون",53.5461,-113.4938],["أوتاوا",45.4215,-75.6972],["وينيبيغ",49.8951,-97.1384],["مدينة كيبيك",46.8139,-71.208],["هاميلتون",43.2557,-79.8711],["هاليفاكس",44.6488,-63.5752]]],
+["المكسيك","MX",3,0,[["مكسيكو سيتي",19.4326,-99.1332],["غوادالاخارا",20.6597,-103.3496],["مونتيري",25.6866,-100.3161],["تيخوانا",32.5149,-117.0382],["كانكون",21.1619,-86.8515]]],
+["البرازيل","BR",3,0,[["ساو باولو",-23.5505,-46.6333],["ريو دي جانيرو",-22.9068,-43.1729],["برازيليا",-15.8267,-47.9218],["سلفادور",-12.9714,-38.5014],["كوريتيبا",-25.4284,-49.2733],["فوز دو إيغواسو",-25.5163,-54.5854]]],
+["الأرجنتين","AR",3,0,[["بوينس آيرس",-34.6037,-58.3816],["قرطبة",-31.4201,-64.1888],["روساريو",-32.9442,-60.6505],["مندوزا",-32.8895,-68.8458]]],
+["تشيلي","CL",3,0,[["سانتياغو",-33.4489,-70.6693],["فالبارايسو",-33.0472,-71.6127],["كونثبثيون",-36.827,-73.0503]]],
+["كولومبيا","CO",3,0,[["بوغوتا",4.7107,-74.0721],["ميديين",6.2442,-75.5812],["كالي",3.4516,-76.532],["بارانكيا",10.9639,-74.7964]]],
+["بيرو","PE",3,0,[["ليما",-12.0464,-77.0428],["أريكيبا",-16.409,-71.5375],["تروخيو",-8.1091,-79.0215]]],
+["فنزويلا","VE",3,0,[["كراكاس",10.4806,-66.9036],["ماراكايبو",10.6545,-71.7148],["فالنسيا",10.162,-68.0077]]],
+["بنما","PA",3,0,[["بنما سيتي",8.9824,-79.5199],["كولون",9.3547,-79.9]]],
+["غيانا","GY",3,1,[["جورج تاون",6.8013,-58.1551]]],
+["سورينام","SR",3,1,[["باراماريبو",5.852,-55.2038]]],
+["ترينيداد وتوباغو","TT",3,1,[["بورت أوف سبين",10.6549,-61.5019],["سان فرناندو",10.2796,-61.4572]]],
+["أستراليا","AU",3,0,[["سيدني",-33.8688,151.2093],["ملبورن",-37.8136,144.9631],["بريزبن",-27.4698,153.0251],["بيرث",-31.9505,115.8605],["أديلايد",-34.9285,138.6007],["كانبرا",-35.2809,149.13],["هوبارت",-42.8821,147.3272],["داروين",-12.4634,130.8456],["غولد كوست",-28.0167,153.4],["نيوكاسل",-32.9267,151.7789]]],
+["نيوزيلندا","NZ",3,0,[["أوكلاند",-36.8509,174.7645],["ويلينغتون",-41.2865,174.7762],["كرايستشيرش",-43.5321,172.6362],["هاميلتون",-37.787,175.2793],["دنيدن",-45.8742,170.5036]]],
+["فيجي","FJ",3,1,[["سوفا",-18.1248,178.4501],["نادي",-17.7764,177.4356],["لاوتوكا",-17.6167,177.45]]]
+]]
+];
+var COUNTRIES=[]; COUNTRY_GROUPS.forEach(function(g){g[1].forEach(function(c){COUNTRIES.push(c)})});
+var METHODS=[[5,"الهيئة المصرية العامة للمساحة"],[4,"أم القرى – مكة المكرمة"],[3,"رابطة العالم الإسلامي"],
+[2,"أمريكا الشمالية (ISNA)"],[1,"كراتشي"],[8,"منطقة الخليج"],[9,"الكويت"],[10,"قطر"],[16,"دبي"],
+[23,"الأردن"],[13,"تركيا – الشؤون الدينية"],[12,"فرنسا"],[17,"ماليزيا (JAKIM)"],[20,"إندونيسيا"],
+[11,"سنغافورة"],[18,"تونس"],[19,"الجزائر"],[21,"المغرب"],[22,"البرتغال"],[14,"روسيا"],
+[15,"لجنة رؤية الهلال العالمية"],[7,"طهران"],[0,"الجعفري"]];
+var BASMALA = "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ";
+function $(id){return document.getElementById(id)}
+function arNum(n){return String(n).replace(/\d/g,function(d){return "٠١٢٣٤٥٦٧٨٩"[+d]})}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function stripDiac(s){return s.replace(/[ً-ٰٟۖ-ۭـ]/g,"").replace(/[إأآٱ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي")}
+var toastTimer=null;
+function toast(msg){$("toastText").textContent=msg;$("toast").classList.add("show");
+  clearTimeout(toastTimer);toastTimer=setTimeout(function(){$("toast").classList.remove("show")},2200)}
+function copyText(text){
+  function done(){toast("تم النسخ")}
+  if(navigator.clipboard&&navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done,function(){fallback()});
+  }else fallback();
+  function fallback(){var ta=document.createElement("textarea");ta.value=text;
+    ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);
+    ta.select();try{document.execCommand("copy");done()}catch(e){toast("تعذّر النسخ")}
+    document.body.removeChild(ta)}
+}
+
+/* ---------- التنقل ---------- */
+var currentView="home";
+function showView(name){
+  currentView=name;
+  document.querySelectorAll(".view").forEach(function(v){v.classList.toggle("active",v.id==="view-"+name)});
+  document.querySelectorAll("nav.bottom button").forEach(function(b){b.classList.toggle("on",b.dataset.view===name)});
+  window.scrollTo(0,0);
+}
+document.querySelectorAll("nav.bottom button").forEach(function(b){
+  b.addEventListener("click",function(){showView(b.dataset.view)});
+});
+document.querySelectorAll("[data-goto]").forEach(function(el){
+  el.addEventListener("click",function(){
+    if(el.dataset.sub) setAdhkarSub(el.dataset.sub);
+    showView(el.dataset.goto);
+  });
+});
+
+/* ---------- مواقيت الصلاة والقبلة: مصر وكل دول العالم ---------- */
+var countryIdx=0, cityIdx=0, prayerData=null, prayerTz=null, prayerDateStr=null,
+    prayerReq=0, methodTouched=false, methodId=5, schoolId=0;
+var place={lat:COUNTRIES[0][4][0][1],lon:COUNTRIES[0][4][0][2],label:"القاهرة، مصر",tz:null};
+var PRAYERS=[["Fajr","الفجر"],["Sunrise","الشروق"],["Dhuhr","الظهر"],["Asr","العصر"],["Maghrib","المغرب"],["Isha","العشاء"]];
+var countrySelect=$("countrySelect"), citySelect=$("citySelect");
+(function(){
+  var idx=0;
+  COUNTRY_GROUPS.forEach(function(g){
+    var og=document.createElement("optgroup"); og.label=g[0];
+    g[1].forEach(function(c){
+      var o=document.createElement("option"); o.value=idx++; o.textContent=c[0]; og.appendChild(o);
+    });
+    countrySelect.appendChild(og);
+  });
+  METHODS.forEach(function(m){
+    var o=document.createElement("option"); o.value=m[0]; o.textContent=m[1];
+    $("methodSelect").appendChild(o);
+  });
+  $("methodSelect").value="5";
+})();
+function fillCities(){
+  citySelect.innerHTML="";
+  COUNTRIES[countryIdx][4].forEach(function(c,i){
+    var o=document.createElement("option"); o.value=i; o.textContent=c[0]; citySelect.appendChild(o);
+  });
+  citySelect.value=String(cityIdx);
+}
+fillCities();
+function setMethodSchool(m,sch){
+  methodId=m; schoolId=sch;
+  $("methodSelect").value=String(m); $("schoolSelect").value=String(sch);
+}
+function choosePlace(lat,lon,label,tz){
+  place={lat:lat,lon:lon,label:label,tz:tz||null};
+  updateQibla(); loadPrayer();
+}
+function chooseCountryCity(){
+  var co=COUNTRIES[countryIdx], ci=co[4][cityIdx];
+  methodTouched=true; setMethodSchool(co[2],co[3]);
+  choosePlace(ci[1],ci[2],ci[0]+"، "+co[0],null);
+}
+countrySelect.addEventListener("change",function(){
+  countryIdx=+countrySelect.value; cityIdx=0; fillCities(); chooseCountryCity();
+});
+citySelect.addEventListener("change",function(){
+  cityIdx=+citySelect.value; chooseCountryCity();
+});
+$("methodSelect").addEventListener("change",function(){
+  methodTouched=true; methodId=+$("methodSelect").value; loadPrayer();
+});
+$("schoolSelect").addEventListener("change",function(){
+  schoolId=+$("schoolSelect").value; loadPrayer();
+});
+
+/* البحث عن أي مدينة في العالم */
+var searchTimer=null, searchReq=0;
+function searchCities(){
+  var q=$("citySearch").value.trim(), box=$("cityResults");
+  if(q.length<2){box.innerHTML="";return}
+  var req=++searchReq;
+  box.innerHTML='<p class="dim small" style="margin:0"><span class="spin"></span> جارٍ البحث عن المدينة…</p>';
+  var url="https://geocoding-api.open-meteo.com/v1/search?name="+encodeURIComponent(q)+
+          "&count=6&language=ar&format=json";
+  fetch(url).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
+    if(req!==searchReq)return;
+    var res=(j&&j.results)||[];
+    if(!res.length){
+      box.innerHTML='<p class="dim small" style="margin:0">لم نجد مدينة بهذا الاسم. جرّب كتابته بطريقة أخرى أو بالإنجليزية.</p>';
+      return;
+    }
+    box.innerHTML="";
+    res.forEach(function(r){
+      var b=document.createElement("button"); b.type="button"; b.className="city-result";
+      var sub=[r.admin1,r.country].filter(Boolean).join("، ");
+      b.innerHTML="<b>"+esc(r.name)+"</b>"+(sub?"<span>"+esc(sub)+"</span>":"");
+      b.addEventListener("click",function(){
+        var known=-1;
+        COUNTRIES.forEach(function(c,i){if(c[1]===r.country_code)known=i});
+        methodTouched=true;
+        if(known>=0){
+          countryIdx=known; cityIdx=0;
+          countrySelect.value=String(known); fillCities();
+          setMethodSchool(COUNTRIES[known][2],COUNTRIES[known][3]);
+        }else setMethodSchool(3,0);
+        var label=r.name+(r.country?"، "+r.country:"");
+        $("citySearch").value=label; box.innerHTML="";
+        choosePlace(r.latitude,r.longitude,label,r.timezone||null);
+      });
+      box.appendChild(b);
+    });
+  }).catch(function(){
+    if(req!==searchReq)return;
+    box.innerHTML='<p class="dim small" style="margin:0">تعذّر البحث عن المدينة. تحقق من الاتصال بالإنترنت.</p>';
+  });
+}
+$("citySearchBtn").addEventListener("click",searchCities);
+$("citySearch").addEventListener("input",function(){
+  clearTimeout(searchTimer); searchTimer=setTimeout(searchCities,600);
+});
+$("citySearch").addEventListener("keydown",function(e){
+  if(e.key==="Enter"){e.preventDefault();clearTimeout(searchTimer);searchCities()}
+});
+
+function fmt12(t){var p=String(t).slice(0,5).split(":");var h=+p[0];var ap=h<12?"ص":"م";h=h%12||12;
+  return arNum(h)+":"+arNum(p[1])+" "+ap}
+function deviceDateStr(){var now=new Date();
+  return String(now.getDate()).padStart(2,"0")+"-"+String(now.getMonth()+1).padStart(2,"0")+"-"+now.getFullYear()}
+/* التاريخ والوقت الآن في المنطقة الزمنية للمدينة المختارة، أينما كان هاتفك */
+function tzParts(tz){
+  try{
+    var parts=new Intl.DateTimeFormat("en-GB",{timeZone:tz,day:"2-digit",month:"2-digit",
+      year:"numeric",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date());
+    var o={}; parts.forEach(function(x){o[x.type]=x.value});
+    var hh=(+o.hour)%24, mm=+o.minute;
+    return {date:o.day+"-"+o.month+"-"+o.year,mins:hh*60+mm,hh:hh,mm:mm};
+  }catch(e){return null}
+}
+function loadPrayer(){
+  var req=++prayerReq;
+  var tp=place.tz?tzParts(place.tz):null;
+  fetchPrayer(tp?tp.date:deviceDateStr(),req,false);
+}
+function fetchPrayer(dd,req,retried){
+  var url="https://api.aladhan.com/v1/timings/"+dd+"?latitude="+place.lat+"&longitude="+place.lon+
+          "&method="+methodId+"&school="+schoolId;
+  if(!retried)
+    $("prayerBody").innerHTML='<p class="dim"><span class="spin"></span> جارٍ تحميل مواقيت '+esc(place.label)+'…</p>';
+  fetch(url).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
+    if(req!==prayerReq)return;
+    var tz=j.data.meta&&j.data.meta.timezone;
+    if(tz){
+      place.tz=tz;
+      var tp=tzParts(tz);
+      /* إن كان اليوم في المدينة المختارة مختلفًا عن يوم هاتفك، اجلب مواقيت يومها هي */
+      if(tp&&tp.date!==dd&&!retried){fetchPrayer(tp.date,req,true);return}
+    }
+    prayerData=j.data; prayerTz=tz||place.tz; prayerDateStr=dd;
+    renderPrayer();
+    var h=j.data.date.hijri;
+    $("hijriDay").textContent=arNum(h.day);
+    $("hijriRest").textContent=h.month.ar+" "+arNum(h.year)+"هـ";
+    $("hijriBox").hidden=false;
+  }).catch(function(){
+    if(req!==prayerReq)return;
+    prayerData=null;
+    $("prayerBody").innerHTML='<div class="err">تعذّر جلب مواقيت الصلاة. تحقق من الاتصال بالإنترنت.</div>'+
+      '<button class="btn ghost small" id="prayerRetry">إعادة المحاولة</button>';
+    $("prayerRetry").addEventListener("click",loadPrayer);
+  });
+}
+function renderPrayer(){
+  if(!prayerData)return;
+  var t=prayerData.timings;
+  var tp=prayerTz?tzParts(prayerTz):null;
+  var now=new Date();
+  var mins=tp?tp.mins:now.getHours()*60+now.getMinutes();
+  var next=null,nextDiff=1e9;
+  PRAYERS.forEach(function(p){
+    if(p[0]==="Sunrise")return;
+    var parts=String(t[p[0]]).slice(0,5).split(":");var m=(+parts[0])*60+(+parts[1]);
+    var diff=m-mins; if(diff<0)diff+=1440;
+    if(diff<nextDiff){nextDiff=diff;next={name:p[1],time:t[p[0]]}}
+  });
+  var hh=Math.floor(nextDiff/60), mm=nextDiff%60;
+  var countTxt = nextDiff===0 ? "الآن" :
+    "بعد "+(hh?arNum(hh)+" ساعة ":"")+(mm?arNum(mm)+" دقيقة":"");
+  var html='<div class="next-prayer"><div><span class="dim small">الصلاة القادمة</span>'+
+    '<div class="big">'+next.name+' · '+fmt12(next.time)+'</div></div>'+
+    '<span class="count">'+countTxt+'</span>'+
+    '<span class="dim small">'+esc(place.label)+'</span></div><div class="prayer-grid">';
+  PRAYERS.forEach(function(p){
+    html+='<div class="prayer'+(p[1]===next.name?" now":"")+'"><b>'+p[1]+'</b><span>'+fmt12(t[p[0]])+'</span></div>';
+  });
+  var methodName="";
+  METHODS.forEach(function(m){if(m[0]===methodId)methodName=m[1]});
+  html+="</div>"+
+    '<p class="dim small" style="margin:12px 0 0">'+
+    (tp?"الوقت الآن في "+esc(place.label)+": "+fmt12(String(tp.hh).padStart(2,"0")+":"+String(tp.mm).padStart(2,"0"))+" · ":"")+
+    "طريقة الحساب: "+esc(methodName)+(schoolId===1?" · العصر على مذهب الحنفية":"")+"</p>";
+  $("prayerBody").innerHTML=html;
+}
+setInterval(function(){
+  if(prayerData&&prayerTz){
+    var tp=tzParts(prayerTz);
+    if(tp&&prayerDateStr&&tp.date!==prayerDateStr){loadPrayer();return}
+  }
+  renderPrayer();
+},30000);
+
+var KAABA={lat:21.422487,lon:39.826206}, heading=null, compassOn=false;
+function qiblaBearing(lat,lon){var r=Math.PI/180,d=(KAABA.lon-lon)*r;
+  var y=Math.sin(d),x=Math.cos(lat*r)*Math.tan(KAABA.lat*r)-Math.sin(lat*r)*Math.cos(d);
+  return ((Math.atan2(y,x)/r)%360+360)%360}
+function kaabaKm(lat,lon){var r=Math.PI/180,dLa=(KAABA.lat-lat)*r,dLo=(KAABA.lon-lon)*r;
+  var a=Math.sin(dLa/2)*Math.sin(dLa/2)+Math.cos(lat*r)*Math.cos(KAABA.lat*r)*Math.sin(dLo/2)*Math.sin(dLo/2);
+  return Math.round(6371*2*Math.atan2(Math.sqrt(a),Math.sqrt(1-a)))}
+function updateQibla(){
+  var b=qiblaBearing(place.lat,place.lon);
+  $("qiblaBearing").textContent=arNum(Math.round(b))+"°";
+  $("qiblaDist").textContent="المسافة إلى الكعبة: "+arNum(kaabaKm(place.lat,place.lon))+" كم";
+  $("qiblaPlace").textContent="الموقع: "+place.label+" · يُحسب الاتجاه من موقعك إلى الكعبة المشرفة.";
+  $("kaabaMark").setAttribute("transform","rotate("+b+" 100 100)");
+  var diff=heading===null?null:((b-heading+540)%360)-180;
+  $("dial").classList.toggle("aligned",diff!==null&&Math.abs(diff)<=5);
+  if(diff!==null&&Math.abs(diff)<=5)$("compassMsg").textContent="أنت الآن باتجاه القبلة، تقبّل الله.";
+}
+function locateMe(btn){
+  if(!navigator.geolocation){toast("لا يتوفر تحديد الموقع في هذا المتصفح");return}
+  var old=btn.textContent;
+  btn.textContent="جارٍ تحديد الموقع…";
+  navigator.geolocation.getCurrentPosition(function(pos){
+    btn.textContent=old;
+    var lat=pos.coords.latitude, lon=pos.coords.longitude;
+    if(!methodTouched){
+      var inEgypt=lat>=22&&lat<=32&&lon>=24&&lon<=37;
+      setMethodSchool(inEgypt?5:3,schoolId);
+    }
+    choosePlace(lat,lon,"موقعي الحالي",null);
+    toast("تم تحديد موقعك وتحديث المواقيت والقبلة");
+  },function(){
+    btn.textContent=old;
+    toast("تعذّر تحديد الموقع. اختر دولتك ومدينتك أو ابحث عن مدينتك.");
+  },{timeout:10000});
+}
+$("locateBtn").addEventListener("click",function(){locateMe(this)});
+$("locateBtn2").addEventListener("click",function(){locateMe(this)});
+function onOrientation(e){
+  var h=null;
+  if(typeof e.webkitCompassHeading==="number")h=e.webkitCompassHeading;
+  else if(e.absolute&&typeof e.alpha==="number")h=(360-e.alpha)%360;
+  else if(typeof e.alpha==="number")h=(360-e.alpha)%360;
+  if(h===null)return;
+  if(heading===null)heading=h;
+  else{var d=((h-heading+540)%360)-180;heading=(heading+d*0.25+360)%360}
+  $("dialFace").setAttribute("transform","rotate("+(-heading)+" 100 100)");
+  updateQibla();
+}
+$("compassBtn").addEventListener("click",function(){
+  function start(){
+    window.addEventListener("deviceorientationabsolute",onOrientation,true);
+    window.addEventListener("deviceorientation",onOrientation,true);
+    compassOn=true;
+    $("compassBtn").textContent="البوصلة تعمل";
+    $("compassMsg").textContent="وجّه أعلى الهاتف حتى يستقر مؤشر الكعبة في الأعلى.";
+    setTimeout(function(){
+      if(heading===null)$("compassMsg").textContent="لا تتوفر بوصلة في هذا الجهاز أو المتصفح. استخدم الدرجة المذكورة مع أي بوصلة.";
+    },2500);
+  }
+  if(typeof DeviceOrientationEvent!=="undefined"&&typeof DeviceOrientationEvent.requestPermission==="function"){
+    DeviceOrientationEvent.requestPermission().then(function(res){
+      if(res==="granted")start();
+      else $("compassMsg").textContent="لم يُسمح باستخدام البوصلة. استخدم الدرجة المذكورة مع أي بوصلة.";
+    }).catch(function(){$("compassMsg").textContent="تعذّر تشغيل البوصلة في هذا المتصفح."});
+  }else if(typeof DeviceOrientationEvent!=="undefined")start();
+  else $("compassMsg").textContent="لا تتوفر بوصلة في هذا الجهاز أو المتصفح. استخدم الدرجة المذكورة مع أي بوصلة.";
+});
+</script>
+<script>
+"use strict";
+/* ---------- القرآن والاستماع ---------- */
+var reciter="ar.alafasy";
+var surahCache={}, transCache={};
+var currentSurah=null, currentAyahs=[], hideMode=false, showTrans=false, ayahSize=30;
+var revealed={};
+function plainName(s){return s.replace(/[ً-ٰٟۖ-ۭـ]/g,"").replace(/ٱ/g,"ا")}
+function surahName(n){var s=SURAHS[n-1];return s?plainName(s[1]):""}
+function globalAyah(surah,ayah){var g=0;for(var i=0;i<surah-1;i++)g+=SURAHS[i][3];return g+ayah}
+function pad3(n){return String(n).padStart(3,"0")}
+
+function fillReciters(sel){
+  DATA.RECITERS.forEach(function(r){
+    var o=document.createElement("option");o.value=r.id;o.textContent=r.ar;sel.appendChild(o);
+  });
+  sel.value=reciter;
+  sel.addEventListener("change",function(){
+    reciter=sel.value;
+    $("reciterSelect").value=reciter;$("reciterSelect2").value=reciter;
+  });
+}
+fillReciters($("reciterSelect")); fillReciters($("reciterSelect2"));
+
+function renderSurahList(filter){
+  var q=stripDiac((filter||"").trim());
+  var html="";
+  SURAHS.forEach(function(s){
+    if(q && stripDiac(s[1]).indexOf(q)<0 && String(s[0])!==q &&
+       s[2].toLowerCase().indexOf(q.toLowerCase())<0)return;
+    html+='<button class="surah" data-surah="'+s[0]+'"><span class="num">'+arNum(s[0])+'</span>'+
+      '<span><b>سورة '+esc(plainName(s[1]))+'</b><span>'+(s[4]?"مدنية":"مكية")+' · '+arNum(s[3])+' آية</span></span>'+
+      '<span class="en">'+esc(s[2])+'</span></button>';
+  });
+  $("surahList").innerHTML=html||'<p class="dim">لا توجد سورة بهذا الاسم أو الرقم.</p>';
+  $("surahList").querySelectorAll("[data-surah]").forEach(function(b){
+    b.addEventListener("click",function(){openSurah(+b.dataset.surah)});
+  });
+}
+$("surahSearch").addEventListener("input",function(){renderSurahList(this.value)});
+
+/* فصل البسملة عن الآية الأولى: تظهر وحدها في الأعلى، والآية الأولى بلا بسملة
+   (عدا الفاتحة فالبسملة آيتها الأولى، والتوبة لا بسملة فيها). */
+function splitBasmala(surah,text){
+  if(surah===1||surah===9)return{text:text,basmala:null};
+  var words=text.split(/\s+/);
+  if(words.length>4){
+    var head=words.slice(0,4).map(stripDiac).join(" ");
+    if(head==="بسم الله الرحمن الرحيم")
+      return{text:words.slice(4).join(" "),basmala:BASMALA};
+  }
+  return{text:text,basmala:BASMALA};
+}
+function fetchSurah(n){
+  if(surahCache[n])return Promise.resolve(surahCache[n]);
+  return fetch("https://api.alquran.cloud/v1/surah/"+n+"/quran-uthmani")
+    .then(function(r){if(!r.ok)throw 0;return r.json()})
+    .then(function(j){
+      var ayahs=j.data.ayahs.map(function(a){return{n:a.numberInSurah,text:a.text}});
+      surahCache[n]=ayahs;return ayahs;
+    })
+    .catch(function(){
+      return fetch("https://api.quran.com/api/v4/verses/by_chapter/"+n+"?language=ar&words=false&fields=text_uthmani&per_page=300")
+        .then(function(r){if(!r.ok)throw 0;return r.json()})
+        .then(function(j){
+          var ayahs=j.verses.map(function(v,i){return{n:i+1,text:v.text_uthmani}});
+          surahCache[n]=ayahs;return ayahs;
+        });
+    });
+}
+function fetchTranslation(n){
+  if(transCache[n])return Promise.resolve(transCache[n]);
+  return fetch("https://api.alquran.cloud/v1/surah/"+n+"/en.sahih")
+    .then(function(r){if(!r.ok)throw 0;return r.json()})
+    .then(function(j){
+      var tr=j.data.ayahs.map(function(a){return a.text});
+      transCache[n]=tr;return tr;
+    });
+}
+function openSurah(n,scrollAyah){
+  currentSurah=n; revealed={};
+  $("surahListBox").hidden=true;$("readerBox").hidden=false;
+  $("readerTitle").textContent="سورة "+surahName(n);
+  var s=SURAHS[n-1];
+  $("readerMeta").textContent=(s[4]?"مدنية":"مكية")+" · "+arNum(s[3])+" آية";
+  $("readerBody").innerHTML='<p class="dim" style="text-align:center"><span class="spin"></span> جارٍ تحميل السورة…</p>';
+  window.scrollTo(0,0);
+  fetchSurah(n).then(function(ayahs){
+    if(currentSurah!==n)return;
+    currentAyahs=ayahs;
+    renderReader();
+    if(scrollAyah){
+      var el=$("ayah-"+scrollAyah);
+      if(el)el.scrollIntoView({block:"center"});
+    }
+  }).catch(function(){
+    if(currentSurah!==n)return;
+    $("readerBody").innerHTML='<div class="err">تعذّر تحميل السورة. تحقق من الاتصال بالإنترنت وحاول مرة أخرى.</div>'+
+      '<button class="btn ghost small" id="readerRetry">إعادة المحاولة</button>';
+    $("readerRetry").addEventListener("click",function(){openSurah(n,scrollAyah)});
+  });
+}
+function renderReader(){
+  var n=currentSurah, html="";
+  currentAyahs.forEach(function(a,idx){
+    var text=a.text;
+    if(idx===0){
+      var sp=splitBasmala(n,text);
+      if(sp.basmala)html+='<div class="basmala quran">'+sp.basmala+'</div>';
+      text=sp.text;
+    }
+    var hidden=hideMode&&!revealed[a.n];
+    html+='<div class="ayah'+(hidden?" hidden-ayah":"")+'" id="ayah-'+a.n+'">'+
+      '<div class="txt quran" data-play="'+a.n+'" title="اضغط للاستماع إلى الآية">'+esc(text)+
+      '<span class="no">'+arNum(a.n)+'</span></div>'+
+      '<div class="trans" data-trans="'+a.n+'" hidden></div>'+
+      '<div class="acts">'+
+      '<button class="icon-btn" data-play="'+a.n+'">▶ استماع</button>'+
+      (hideMode?'<button class="icon-btn" data-reveal="'+a.n+'">'+(hidden?"كشف الآية":"إخفاء الآية")+'</button>':"")+
+      '<button class="icon-btn" data-copy="'+a.n+'">نسخ</button>'+
+      '</div></div>';
+  });
+  $("readerBody").innerHTML=html;
+  $("readerBody").querySelectorAll("[data-play]").forEach(function(el){
+    el.addEventListener("click",function(){
+      var ayah=+el.dataset.play;
+      if(hideMode&&!revealed[ayah]&&el.classList.contains("txt")){revealed[ayah]=true;renderReader();return}
+      toggleAyah(n,ayah);
+    });
+  });
+  $("readerBody").querySelectorAll("[data-reveal]").forEach(function(el){
+    el.addEventListener("click",function(){
+      var ayah=+el.dataset.reveal;revealed[ayah]=!revealed[ayah];renderReader();
+    });
+  });
+  $("readerBody").querySelectorAll("[data-copy]").forEach(function(el){
+    el.addEventListener("click",function(){
+      var a=currentAyahs[+el.dataset.copy-1];
+      var text=a.text;
+      if(+el.dataset.copy===1)text=splitBasmala(n,text).text;
+      copyText(text+" ﴿"+surahName(n)+" "+arNum(a.n)+"﴾");
+    });
+  });
+  if(showTrans)applyTranslation();
+}
+function applyTranslation(){
+  var n=currentSurah;
+  fetchTranslation(n).then(function(tr){
+    if(currentSurah!==n||!showTrans)return;
+    document.querySelectorAll("[data-trans]").forEach(function(el){
+      el.textContent=tr[+el.dataset.trans-1]||"";el.hidden=false;
+    });
+  }).catch(function(){toast("تعذّر تحميل الترجمة الآن")});
+}
+$("backBtn").addEventListener("click",function(){
+  $("readerBox").hidden=true;$("surahListBox").hidden=false;window.scrollTo(0,0);
+});
+$("hideToggle").addEventListener("click",function(){
+  hideMode=!hideMode;revealed={};
+  this.classList.toggle("on",hideMode);
+  this.textContent=hideMode?"إنهاء التسميع":"وضع التسميع";
+  if(currentAyahs.length)renderReader();
+});
+$("transToggle").addEventListener("click",function(){
+  showTrans=!showTrans;this.classList.toggle("on",showTrans);
+  if(showTrans)applyTranslation();
+  else document.querySelectorAll("[data-trans]").forEach(function(el){el.hidden=true});
+});
+$("fontPlus").addEventListener("click",function(){
+  ayahSize=Math.min(44,ayahSize+2);
+  document.documentElement.style.setProperty("--ayah-size",ayahSize+"px");
+});
+$("fontMinus").addEventListener("click",function(){
+  ayahSize=Math.max(20,ayahSize-2);
+  document.documentElement.style.setProperty("--ayah-size",ayahSize+"px");
+});
+
+/* ---------- مشغل الصوت ----------
+   «استمع» يشغّل السورة كاملة في ملف واحد متصل بلا تقطيع بين الآيات،
+   والضغط على آية يشغّلها وحدها مع التكرار للحفظ. لكل صوت مصادر بديلة
+   تُجرَّب تلقائيًا عند التعثر. */
+var audio=$("audio"), playState=null;
+function ayahSources(surah,ayah){
+  var cfg=RECITER_AUDIO[reciter]||RECITER_AUDIO["ar.alafasy"];
+  var g=globalAyah(surah,ayah);
+  var srcs=["https://cdn.islamic.network/quran/audio/"+cfg.bitrates[0]+"/"+reciter+"/"+g+".mp3",
+            "https://everyayah.com/data/"+cfg.everyAyah+"/"+pad3(surah)+pad3(ayah)+".mp3"];
+  var high=cfg.bitrates[cfg.bitrates.length-1];
+  if(high!==cfg.bitrates[0])
+    srcs.push("https://cdn.islamic.network/quran/audio/"+high+"/"+reciter+"/"+g+".mp3");
+  return srcs;
+}
+function surahSource(surah){
+  var cfg=RECITER_AUDIO[reciter]||RECITER_AUDIO["ar.alafasy"];
+  return "https://cdn.mp3quran.net/audio/"+cfg.surah+"/"+pad3(surah)+".mp3";
+}
+function reciterName(){var r=DATA.RECITERS.filter(function(x){return x.id===reciter})[0];return r?r.ar:""}
+function showPlayer(title,sub,seekable){
+  $("playerTitle").textContent=title;
+  $("playerSub").textContent=sub;
+  $("seek").hidden=!seekable;
+  $("player").classList.add("show");
+  document.body.style.paddingBottom="calc(160px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))";
+}
+function hidePlayer(){
+  $("player").classList.remove("show");
+  document.body.style.paddingBottom="";
+  document.querySelectorAll(".ayah.playing").forEach(function(el){el.classList.remove("playing")});
+}
+function setPlayerIcon(playing){
+  $("playerIcon").innerHTML=playing?'<path d="M7 4h4v16H7zM13 4h4v16h-4z"/>':'<path d="M8 5v14l11-7z"/>';
+}
+function playSources(srcs,onEnded,onFail){
+  var i=0;
+  function attempt(){
+    if(i>=srcs.length){onFail&&onFail();return}
+    audio.src=srcs[i++];
+    var p=audio.play();
+    if(p&&p.catch)p.catch(function(){});
+  }
+  audio.onended=function(){onEnded&&onEnded()};
+  audio.onerror=function(){
+    if(playState&&playState.stopped)return;
+    attempt();
+  };
+  attempt();
+}
+function audioFail(){
+  playState=null;setPlayerIcon(false);
+  toast("تعذّر تشغيل الصوت. تأكّد من رفع صوت الهاتف ومن اتصال الإنترنت، ثم حاول مرة أخرى.");
+  hidePlayer();
+}
+function playFullSurah(n){
+  stopAudio();
+  playState={kind:"surah",surah:n,stopped:false};
+  showPlayer("سورة "+surahName(n)+" — السورة كاملة",reciterName(),true);
+  setPlayerIcon(true);
+  playSources([surahSource(n)],function(){
+    playState=null;setPlayerIcon(false);hidePlayer();
+  },function(){
+    /* بديل أخير: تشغيل الآيات متتابعة حتى لا يبقى صمت */
+    playAyahQueue(n,1,SURAHS[n-1][3]);
+  });
+}
+function playAyahQueue(n,from,to){
+  playState={kind:"queue",surah:n,ayah:from,to:to,stopped:false};
+  showPlayer("سورة "+surahName(n),reciterName(),false);
+  setPlayerIcon(true);
+  (function next(ayah){
+    if(!playState||playState.stopped)return;
+    if(ayah>to){playState=null;setPlayerIcon(false);hidePlayer();return}
+    playState.ayah=ayah;
+    markPlaying(ayah);
+    $("playerSub").textContent=reciterName()+" · الآية "+arNum(ayah);
+    playSources(ayahSources(n,ayah),function(){next(ayah+1)},function(){next(ayah+1)});
+  })(from);
+}
+function markPlaying(ayah){
+  document.querySelectorAll(".ayah.playing").forEach(function(el){el.classList.remove("playing")});
+  var el=$("ayah-"+ayah);
+  if(el){el.classList.add("playing");el.scrollIntoView({block:"center",behavior:"smooth"})}
+}
+function toggleAyah(n,ayah){
+  if(playState&&playState.kind==="ayah"&&playState.surah===n&&playState.ayah===ayah&&!audio.paused){
+    audio.pause();setPlayerIcon(false);return;
+  }
+  if(playState&&playState.kind==="ayah"&&playState.surah===n&&playState.ayah===ayah&&audio.paused&&audio.src){
+    audio.play();setPlayerIcon(true);return;
+  }
+  stopAudio();
+  var repeat=+$("repeatSelect").value, done=0;
+  playState={kind:"ayah",surah:n,ayah:ayah,stopped:false};
+  showPlayer("سورة "+surahName(n)+" · الآية "+arNum(ayah),
+    reciterName()+(repeat===0?" · تكرار بلا نهاية":repeat>1?" · تكرار "+arNum(repeat)+" مرات":""),false);
+  setPlayerIcon(true);markPlaying(ayah);
+  (function once(){
+    if(!playState||playState.stopped)return;
+    playSources(ayahSources(n,ayah),function(){
+      done++;
+      if(repeat===0||done<repeat)once();
+      else{playState=null;setPlayerIcon(false);hidePlayer()}
+    },audioFail);
+  })();
+}
+function playExample(n,ayah){
+  stopAudio();
+  var done=0;
+  playState={kind:"ayah",surah:n,ayah:ayah,stopped:false};
+  showPlayer("مثال: سورة "+surahName(n)+" · الآية "+arNum(ayah),reciterName()+" · يُكرَّر ٣ مرات",false);
+  setPlayerIcon(true);
+  (function once(){
+    if(!playState||playState.stopped)return;
+    playSources(ayahSources(n,ayah),function(){
+      done++;if(done<3)once();
+      else{playState=null;setPlayerIcon(false);hidePlayer()}
+    },audioFail);
+  })();
+}
+function stopAudio(){
+  if(playState)playState.stopped=true;
+  playState=null;
+  audio.onended=null;audio.onerror=null;
+  audio.pause();audio.removeAttribute("src");audio.load();
+}
+$("playSurahBtn").addEventListener("click",function(){
+  if(currentSurah)playFullSurah(currentSurah);
+});
+$("playerToggle").addEventListener("click",function(){
+  if(!playState)return;
+  if(audio.paused){audio.play();setPlayerIcon(true)}
+  else{audio.pause();setPlayerIcon(false)}
+});
+$("playerClose").addEventListener("click",function(){
+  stopAudio();setPlayerIcon(false);hidePlayer();
+});
+audio.addEventListener("timeupdate",function(){
+  if(playState&&playState.kind==="surah"&&audio.duration)
+    $("seek").value=Math.round(audio.currentTime/audio.duration*1000);
+});
+$("seek").addEventListener("input",function(){
+  if(audio.duration)audio.currentTime=this.value/1000*audio.duration;
+});
+</script>
+<script>
+"use strict";
+/* ---------- أذكار وأدعية ---------- */
+var adhkarSub="morning";
+var adhkarLeft={morning:{},evening:{}};
+function setAdhkarSub(sub){adhkarSub=sub;renderAdhkar()}
+function renderAdhkar(){
+  document.querySelectorAll(".subtab").forEach(function(b){
+    b.classList.toggle("on",b.dataset.sub===adhkarSub);
+  });
+  var body=$("adhkarBody");
+  if(adhkarSub==="duas"){renderDuas(body);return}
+  var list=adhkarSub==="morning"?DATA.MORNING_ADHKAR:DATA.EVENING_ADHKAR;
+  var left=adhkarLeft[adhkarSub];
+  var total=list.length, doneCount=list.filter(function(d){return left[d.key]===0}).length;
+  var html='<div class="row" style="justify-content:space-between">'+
+    '<span class="dim">من حصن المسلم · أتممت '+arNum(doneCount)+' من '+arNum(total)+'</span>'+
+    '<button class="btn ghost small" id="adhkarReset">إعادة البدء</button></div>'+
+    '<div class="progress"><i style="width:'+(total?doneCount/total*100:0)+'%"></i></div>';
+  list.forEach(function(d){
+    var remain=left[d.key]===undefined?d.count:left[d.key];
+    html+='<div class="dhikr'+(remain===0?" done":"")+'">'+
+      '<div class="txt quran">'+esc(d.text)+'</div>'+
+      '<div class="meta">'+(d.note?'<span class="dim small">'+esc(d.note)+'</span>':"")+
+      '<span class="dim small">'+(d.count===1?"مرة واحدة":"يُقال "+arNum(d.count)+" مرات")+'</span>'+
+      '<button class="count-btn" data-dhikr="'+d.key+'" aria-label="عدّ الذكر">'+
+      (remain===0?"✓":arNum(remain))+'</button></div></div>';
+  });
+  if(doneCount===total)html+='<p style="text-align:center;font-size:20px" class="quran">تمّت الأذكار بحمد الله، تقبّل الله منك.</p>';
+  body.innerHTML=html;
+  body.querySelectorAll("[data-dhikr]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var d=list.filter(function(x){return x.key===btn.dataset.dhikr})[0];
+      var remain=left[d.key]===undefined?d.count:left[d.key];
+      if(remain>0){
+        left[d.key]=remain-1;
+        if(left[d.key]===0&&navigator.vibrate)navigator.vibrate(60);
+        renderAdhkar();
+      }
+    });
+  });
+  $("adhkarReset").addEventListener("click",function(){
+    adhkarLeft[adhkarSub]={};renderAdhkar();
+  });
+}
+function renderDuas(body){
+  var quran=DATA.DUAS.filter(function(d){return d.kind==="quran"});
+  var sunnah=DATA.DUAS.filter(function(d){return d.kind==="sunnah"});
+  function group(title,list){
+    var h='<h3 class="sec-title" style="font-size:23px">'+title+' <span class="gold">('+arNum(list.length)+')</span></h3>';
+    list.forEach(function(d){
+      h+='<div class="dua"><div class="txt quran">'+esc(d.text)+'</div>'+
+        '<div class="meta"><span class="src">'+esc(d.source)+'</span>'+
+        '<button class="icon-btn" style="margin-inline-start:auto" data-dua="'+esc(d.text)+'">نسخ</button>'+
+        '</div></div>';
+    });
+    return h;
+  }
+  body.innerHTML=group("أدعية من القرآن الكريم",quran)+group("أدعية نبوية",sunnah);
+  body.querySelectorAll("[data-dua]").forEach(function(btn){
+    btn.addEventListener("click",function(){copyText(btn.dataset.dua)});
+  });
+}
+document.querySelectorAll(".subtab").forEach(function(b){
+  b.addEventListener("click",function(){setAdhkarSub(b.dataset.sub)});
+});
+
+/* ---------- السبحة ---------- */
+var tasbih={word:0,count:0,total:0,goal:33};
+function renderTasbihWords(){
+  $("tasbihWords").innerHTML=DATA.TASBEEH.map(function(t,i){
+    return '<button class="chip'+(i===tasbih.word?" on":"")+'" data-word="'+i+'">'+esc(t.text)+'</button>';
+  }).join("");
+  $("tasbihWords").querySelectorAll("[data-word]").forEach(function(b){
+    b.addEventListener("click",function(){
+      tasbih.word=+b.dataset.word;tasbih.count=0;renderTasbih();
+    });
+  });
+}
+function renderTasbih(){
+  renderTasbihWords();
+  $("tasbihWord").textContent=DATA.TASBEEH[tasbih.word].text;
+  $("tasbihN").textContent=arNum(tasbih.count);
+  $("tasbihBar").style.width=tasbih.goal?Math.min(100,tasbih.count/tasbih.goal*100)+"%":"0%";
+  document.querySelectorAll(".goal-chip").forEach(function(c){
+    c.classList.toggle("on",+c.dataset.goal===tasbih.goal);
+  });
+  $("tasbihTotal").textContent=tasbih.total?"مجموع تسبيحك في هذه الجلسة: "+arNum(tasbih.total):"";
+  $("homeTasbihCount").textContent=tasbih.total?
+    "سبّحت "+arNum(tasbih.total)+" مرة في هذه الجلسة":"اضغط لبدء العدّ";
+}
+$("tasbihCircle").addEventListener("click",function(){
+  tasbih.count++;tasbih.total++;
+  if(tasbih.goal&&tasbih.count===tasbih.goal){
+    if(navigator.vibrate)navigator.vibrate([80,60,80]);
+    toast("أتممت "+arNum(tasbih.goal)+"، تقبّل الله.");
+  }else if(navigator.vibrate)navigator.vibrate(15);
+  renderTasbih();
+});
+document.querySelectorAll(".goal-chip").forEach(function(c){
+  c.addEventListener("click",function(){tasbih.goal=+c.dataset.goal;renderTasbih()});
+});
+$("tasbihUndo").addEventListener("click",function(){
+  if(tasbih.count>0){tasbih.count--;tasbih.total=Math.max(0,tasbih.total-1);renderTasbih()}
+});
+$("tasbihReset").addEventListener("click",function(){tasbih.count=0;renderTasbih()});
+
+/* ---------- دروس التجويد ---------- */
+function renderLessons(){
+  var html="";
+  DATA.LESSONS.forEach(function(lesson,li){
+    html+='<div class="lesson'+(li===0?" open":"")+'">'+
+      '<button data-lesson="'+li+'" aria-expanded="'+(li===0)+'">'+esc(lesson.titleAr)+
+      '<span style="margin-inline-start:auto;color:var(--gold)">▾</span></button>'+
+      '<div class="body"><p class="dim">'+esc(lesson.introAr)+'</p>';
+    lesson.rules.forEach(function(rule){
+      html+='<div class="rule"><h4>'+esc(rule.nameAr)+
+        (rule.letters?' · <span class="letters">'+esc(rule.letters)+'</span>':"")+'</h4>'+
+        '<p style="margin:4px 0">'+esc(rule.descAr)+'</p>';
+      rule.examples.forEach(function(ex){
+        html+='<div class="example"><span class="snip quran">'+esc(ex.snippet)+'</span>'+
+          '<span class="dim small">'+esc(ex.noteAr)+' · '+esc(surahName(ex.surah))+' '+arNum(ex.ayah)+'</span>'+
+          '<span style="margin-inline-start:auto" class="row">'+
+          '<button class="icon-btn" data-ex-play="'+ex.surah+":"+ex.ayah+'">▶ استمع وكرّر</button>'+
+          '<button class="icon-btn" data-ex-open="'+ex.surah+":"+ex.ayah+'">افتح في المصحف</button>'+
+          '</span></div>';
+      });
+      html+="</div>";
+    });
+    html+="</div></div>";
+  });
+  $("lessonsBody").innerHTML=html;
+  $("lessonsBody").querySelectorAll("[data-lesson]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var box=btn.parentElement, open=box.classList.toggle("open");
+      btn.setAttribute("aria-expanded",open);
+    });
+  });
+  $("lessonsBody").querySelectorAll("[data-ex-play]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var p=btn.dataset.exPlay.split(":");playExample(+p[0],+p[1]);
+    });
+  });
+  $("lessonsBody").querySelectorAll("[data-ex-open]").forEach(function(btn){
+    btn.addEventListener("click",function(){
+      var p=btn.dataset.exOpen.split(":");
+      showView("quran");openSurah(+p[0],+p[1]);
+    });
+  });
+}
+
+/* ---------- البدء: كل شيء يُبنى فورًا من الصفحة نفسها ---------- */
+renderSurahList("");
+renderAdhkar();
+renderTasbih();
+renderLessons();
+updateQibla();
+loadPrayer();
+</script>
+</body>
+</html>
