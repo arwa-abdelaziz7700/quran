@@ -4,7 +4,7 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
-<link rel="icon" href="data:," />
+<link rel="manifest" href="manifest.webmanifest" /><link rel="icon" type="image/png" sizes="512x512" href="icon.png" /><link rel="apple-touch-icon" href="icon.png" /><meta name="theme-color" content="#0b1f2a" /><meta name="mobile-web-app-capable" content="yes" /><meta name="apple-mobile-web-app-capable" content="yes" /><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" /><meta name="apple-mobile-web-app-title" content="بصائر" />
 <title>بصائر من القرآن | قرآن وأذكار وأدعية</title>
 <meta name="description" content="قرآن كريم بالرسم العثماني مع الاستماع والحفظ والتسميع، وأذكار وأدعية، وعداد سبحة، واتجاه القبلة، ودروس تجويد، ومواقيت الصلاة." />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1033,5 +1033,5 @@ renderLessons();
 updateQibla();
 loadPrayer();
 </script>
-</body>
+<script>if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}let deferredPrompt;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;const b=document.createElement('button');b.textContent='تثبيت التطبيق';b.style.cssText='position:fixed;bottom:96px;inset-inline-start:16px;z-index:9999;padding:12px 18px;border:0;border-radius:999px;background:#b8912a;color:#fff;font-weight:800;box-shadow:0 6px 20px rgba(0,0,0,.3)';b.onclick=async()=>{b.remove();deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;};document.body.appendChild(b);});window.addEventListener('appinstalled',()=>{deferredPrompt=null;});</script></body>
 </html>
